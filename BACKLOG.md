@@ -1,0 +1,15 @@
+# Tablero de producto
+| ID | Estado | Criterio de aceptación |
+|---|---|---|
+| DC-01 Inicio | En curso | Cotizar lleva al formulario en móvil y escritorio |
+| DC-02 Empresa | En curso | Historia y datos aprobados |
+| DC-03 Servicios | Pendiente | Cada servicio permite solicitar precio |
+| DC-04 Destinos | Pendiente | Solo se muestran rutas verificadas |
+| DC-05 Galería | Pendiente | Fotos autorizadas con texto alternativo |
+| DC-06 Cotización | En curso | Solicitud válida recibida por correo |
+| DC-07 Reserva | En curso | Acuse sin prometer disponibilidad |
+| DC-08 Contacto | Pendiente | Dirección, horario y mapa verificados |
+| DC-09 Preguntas | Pendiente | Respuestas aprobadas por la empresa |
+| DC-10 WhatsApp | En curso | Número verificado y mensaje editable |
+| DC-11 Facebook | Pendiente | Enlace a página oficial |
+| DC-12 Privacidad | Pendiente | Aviso revisado antes de captar datos |

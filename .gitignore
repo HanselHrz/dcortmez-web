@@ -6,3 +6,4 @@ out/
 .dev.vars*
 next-env.d.ts
 *.tsbuildinfo
+vista-local.html

@@ -1,0 +1,5 @@
+# Cambios
+## 2026-12-18
+- Se conservó la base original en Git y se fijaron versiones en package-lock.json.
+- Se integraron Tailwind con Turbopack y el icono de cotización de Lucide.
+- Se incorporaron React Hook Form y Zod como dependencias para el siguiente paso.
