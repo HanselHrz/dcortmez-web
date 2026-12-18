@@ -1,4 +1,6 @@
 "use client"
+import {numero} from "./canales"
+
 import {useState} from "react"
 import {ArrowRight, Route} from "lucide-react"
 
@@ -7,8 +9,8 @@ function hoy(){
 }
 export default function Solicitud(){
   const [mensaje,setMensaje]=useState("")
-  const phone=process.env.NEXT_PUBLIC_WHATSAPP
-  const enabled=phone && /^[1-9]\d{7,14}$/.test(phone)
+  const phone=numero(process.env.NEXT_PUBLIC_WHATSAPP)
+  const enabled=Boolean(phone)
   return <form id="viaje" aria-labelledby="titulo" onChange={()=>setMensaje("")} onSubmit={e=>{
     e.preventDefault()
     const data=new FormData(e.currentTarget)

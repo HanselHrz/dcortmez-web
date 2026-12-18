@@ -8,3 +8,4 @@ next-env.d.ts
 *.tsbuildinfo
 vista-local.html
 vista-movil.html
+!.env.example
