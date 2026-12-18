@@ -36,9 +36,11 @@ export default function Envio({datos,clave}:{datos:Viaje,clave:string}){
     try{
       const r=await fetch("/api/solicitudes",{
         method:"POST",headers:{"Content-Type":"application/json","X-Turnstile-Token":token},
-        body:JSON.stringify(datos),signal:AbortSignal.timeout(20000)
+        body:JSON.stringify(datos),signal:AbortSignal.timeout(26000)
       })
-      if(r.status===202 && (await r.json()).recibida===true){
+      const info=r.status===202?await r.json():null
+      if(info?.recibida===true){
+        setAviso("Referencia "+info.folio+". "+(info.acuse?"Solicitamos el envío del acuse a tu correo.":"No pudimos verificar el envío del acuse. Guarda la referencia y evita repetir la solicitud."))
         setEstado("recibida")
         return
       }
@@ -48,7 +50,7 @@ export default function Envio({datos,clave}:{datos:Viaje,clave:string}){
     }
     setEstado("error")
   }
-  if(estado==="recibida")return <p role="status">Solicitud recibida. La disponibilidad y el precio quedan pendientes de confirmación.</p>
+  if(estado==="recibida")return <p role="status">Solicitud recibida. {aviso} La disponibilidad y el precio quedan pendientes de confirmación.</p>
   return <div className="my-4 grid justify-items-start gap-3">
     <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" onReady={()=>setListo(true)} onError={()=>setAviso("No se pudo cargar la verificación. Recarga la página.")}/>
     <p>Al enviar, compartes estos datos con D’Cortmez para atender tu solicitud.</p>

@@ -4,7 +4,7 @@ import { ArrowUpRight, MapPin, Plus } from "lucide-react"
 import Solicitud from "./solicitud"
 
 const preguntas = [
-  ["¿Qué datos necesito para cotizar?", "Indica tu nombre, punto de salida, destino, fecha y número de pasajeros. Con esos datos podemos revisar el recorrido y calcular el precio."],
+  ["¿Qué datos necesito para cotizar?", "Indica tu nombre, teléfono, correo electrónico, punto de salida, destino, fecha y número de pasajeros. Con esos datos podemos revisar el recorrido y calcular el precio."],
   ["¿Cómo sé si mi reserva está confirmada?", "La solicitud inicia la consulta. Espera a que D’Cortmez confirme directamente la disponibilidad, el precio y los detalles de salida."],
   ["¿Cómo consulto si cubren mi destino?", "Escribe la localidad de origen y la de destino en el formulario. El equipo revisará si puede cubrir esa ruta en la fecha indicada."]
 ]

@@ -7,3 +7,4 @@
 - Contacto, mapa de ciudad, pie corporativo y enlaces configurables con validación.
 
 - Validación Zod compartida, teléfono, límite de carga, verificación Turnstile y envío web configurable.
+- Se añadió correo al formulario, servicio privado de Microsoft 365 y referencia para cada solicitud aceptada.

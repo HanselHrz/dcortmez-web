@@ -7,9 +7,9 @@ Ejecuta npm install y conserva el package-lock.json generado. Usa npm run dev pa
 Para habilitar el enlace de WhatsApp define NEXT_PUBLIC_WHATSAPP en .env.local con código de país y solo dígitos. Reinicia o recompila. El visitante debe enviar el mensaje.
 
 ## Envío del formulario
-POST /api/solicitudes recibe JSON con Solicitud, Nombre, Telefono, Origen, Destino, Fecha y Pasajeros. El token viaja en X-Turnstile-Token. Máximo 8192 bytes para el cuerpo.
+POST /api/solicitudes recibe JSON con Solicitud, Nombre, Telefono, Correo, Origen, Destino, Fecha y Pasajeros. El token viaja en X-Turnstile-Token. Máximo 8192 bytes para el cuerpo.
 1. Configura TURNSTILE_SECRET como secreto del Worker. Nunca lo incluyas en el cliente.
-2. Conecta CORREO como servicio privado del Worker. Debe aceptar POST /solicitudes con el viaje validado y responder 202 solo tras aceptar la entrega. Este servicio queda pendiente de implementación.
+2. Conecta CORREO como servicio privado del Worker. Debe aceptar POST /solicitudes con el viaje validado y responder 202 solo tras aceptar la entrega. La implementación está en correo/index.ts.
 3. Configura NEXT_PUBLIC_TURNSTILE_SITE_KEY al compilar. Sin ella se permite revisar la solicitud sin envío web.
 4. Prueba por HTTP en el dominio autorizado con el Worker y el sitio juntos. Verifica recepción real y rechazos antes de publicar. La vista de archivo local es una simulación independiente.
 
@@ -20,3 +20,9 @@ Después de npm run build ejecuta node preview.ts para generar las dos vistas lo
 
 ## Contacto público
 Copia .env.example a .env.local y completa únicamente canales aprobados por la empresa. Todos los valores se publican en el HTML generado. Usa prefijo internacional en los teléfonos y una URL HTTPS de la página de Facebook. Indica la calle y colonia en CONTACTO_DIRECCION, sin repetir Tegucigalpa, Honduras. Si falta la dirección, el enlace muestra la ciudad. Los campos vacíos quedan ocultos. Vuelve a compilar con npm run build y regenera las vistas con node preview.ts. La vista sin servidor solo prepara el resumen del formulario.
+
+## Microsoft 365
+El Worker privado usa Microsoft Graph con credenciales de aplicación. Configura una identidad de Microsoft Entra autorizada para enviar correo (Mail.Send) y limita su alcance al buzón remitente en Exchange. Verifica que no pueda enviar desde otros buzones.
+Configura únicamente en dcortmez-correo los secretos MS_TENANT_ID y MS_CLIENT_ID (GUID), MS_CLIENT_SECRET (valor de la credencial), MS_REMITENTE (dirección principal del buzón) y MS_DESTINO (buzón del equipo). Para desarrollo local utiliza correo/.dev.vars con credenciales de prueba. Nunca incluyas estos valores en NEXT_PUBLIC_*.
+Despliega primero el Worker privado con correo/wrangler.jsonc, sin rutas públicas. Después configura el Worker principal y su vínculo CORREO. Prueba en un entorno autorizado con buzones controlados. Verifica ambos mensajes y su referencia común.
+Un 202 de Graph indica aceptación para procesamiento. No acredita entrega final. Si falla el segundo mensaje, el Worker registra solo el folio y devuelve acuse falso. No hay reintentos automáticos ni almacenamiento local. Si se corta la conexión durante el envío, comprueba el buzón antes de repetirlo.
