@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync} from "node:fs"
 const read=(file:string)=>readFileSync(file,"utf8")
-const html=read("out/index.html").replaceAll('"/_next/','"out/_next/').replaceAll('/logo.jpeg','public/logo.jpeg')
+const html=read("out/index.html").replaceAll('"/_next/','"out/_next/').replaceAll('/marca.webp','public/marca.webp')
 .replace(/<link[^>]*>/g,tag=>tag.includes('rel="stylesheet"')?'<style>'+read(tag.match(/href="([^"]+)/)![1]).replaceAll('/ruta.svg','public/ruta.svg')+'</style>':'')
 .replaceAll(' crossorigin=""','')
 writeFileSync('vista-local.html',html)

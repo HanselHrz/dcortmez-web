@@ -11,7 +11,7 @@ const preguntas = [
 ]
 function Marca(){
   return <a href="#inicio" className="marca flex items-center gap-2">
-    <img src="/logo.jpeg" width="62" height="56" alt=""/>
+    <img src="/marca.webp" width="62" height="56" alt=""/>
     <span>D’Cortmez<small>Inversiones y Transporte</small></span>
   </a>
 }
