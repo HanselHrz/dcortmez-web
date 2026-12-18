@@ -10,3 +10,4 @@ La API POST /api/solicitudes es independiente del formulario por ahora. Recibe J
 
 Faltan contenidos oficiales, secciones corporativas, Meta, plantilla de cotización, configuración de dominio y buzón, analítica, sitemap, pruebas móviles y publicación. Retirar noindex solo al publicar.
 Con el archivo de bloqueo usa npm ci en instalaciones nuevas. La vista local se inicia con npm run dev -- --hostname 127.0.0.1. La vista del Worker usa npx wrangler@4 y requiere acceso al registro si no está en caché. Consulta PROGRESS.md y BACKLOG.md para el seguimiento.
+Después de npm run build ejecuta node preview.ts para generar las dos vistas locales. Mantén out y public junto a los HTML. Para validar interacciones usa el servidor HTTP.
