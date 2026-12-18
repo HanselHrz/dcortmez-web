@@ -1,3 +1,4 @@
+import Contacto from "./contacto"
 import Explorar from "./explorar"
 import { ArrowUpRight, MapPin, Plus } from "lucide-react"
 import Solicitud from "./solicitud"
@@ -18,7 +19,7 @@ export default function Home(){
     <header id="inicio" className="wrap flex flex-wrap items-center justify-between">
       <Marca/>
       <nav aria-label="Principal" className="flex justify-between gap-6 lg:gap-10">
-        <a href="#servicios">Servicios</a><a href="#destinos">Destinos</a><a href="#galeria">Galería</a><a href="#empresa">Nosotros</a><a href="#preguntas">Preguntas</a>
+        <a href="#servicios">Servicios</a><a href="#destinos">Destinos</a><a href="#galeria">Galería</a><a href="#empresa">Nosotros</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
       </nav>
       <a className="cta" href="#viaje">Cotizar <ArrowUpRight size={18}/></a>
     </header>
@@ -42,7 +43,8 @@ export default function Home(){
           {preguntas.map(([q,a])=><details key={q}><summary className="flex items-center justify-between gap-3">{q}<Plus size={18}/></summary><p>{a}</p></details>)}
         </section>
       </div>
+      <Contacto/>
     </main>
-    <footer className="wrap flex flex-wrap items-center justify-between gap-4"><Marca/><a href="#inicio">Volver arriba ↑</a></footer>
+    <footer className="wrap flex flex-wrap items-center justify-between gap-4"><Marca/><span>© {new Date().getFullYear()} Inversiones D’Cortmez S. de R. L.</span><a href="#inicio">Volver arriba ↑</a></footer>
   </>
 }

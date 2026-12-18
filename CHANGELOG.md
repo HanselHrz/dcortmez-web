@@ -4,3 +4,4 @@
 - Se integraron Tailwind con Turbopack y el icono de cotización de Lucide.
 - Se incorporaron React Hook Form y Zod como dependencias para el siguiente paso.
 - Portada ilustrada, navegación adaptable, preguntas frecuentes y revisión de viaje con fecha de Honduras.
+- Contacto, mapa de ciudad, pie corporativo y enlaces configurables con validación.

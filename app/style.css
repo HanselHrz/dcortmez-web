@@ -69,3 +69,13 @@ figcaption{font-weight:700;margin-top:10px}
 #galeria p{max-width:none;margin-top:14px;font-size:14px}
 @media(max-width:1000px){header nav{order:3;width:100%;gap:8px;flex-wrap:wrap}}
 @media(max-width:520px){header nav{font-size:12px;justify-content:center;column-gap:14px}.explorar section{margin-top:38px}}
+#contacto{background:#edf5e5;padding:clamp(36px,5vw,72px) 0}
+#contacto h2{margin:10px 0 14px}
+#contacto .cta{margin-top:22px}
+#contacto address{font-style:normal;align-self:center;overflow-wrap:anywhere}
+#contacto h3{font-weight:700;font-size:20px;margin-bottom:10px}
+#contacto address a{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#contacto address svg{flex:none}
+footer span{font-size:13px;font-weight:400}
+@media(min-width:1001px) and (max-width:1170px){header nav{gap:16px}}
+@media(max-width:520px){header nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:14px;gap:0}header nav a{padding:10px 0}}

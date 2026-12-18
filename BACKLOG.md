@@ -8,8 +8,8 @@
 | DC-05 Galería | Ilustraciones disponibles, fotos pendientes | Fotos autorizadas con texto alternativo |
 | DC-06 Cotización | En curso | Solicitud válida recibida por correo |
 | DC-07 Reserva | En curso | Acuse sin prometer disponibilidad |
-| DC-08 Contacto | Pendiente | Dirección, horario y mapa verificados |
+| DC-08 Contacto | Ciudad disponible, faltan datos oficiales | Dirección, horario y mapa verificados |
 | DC-09 Preguntas | Pendiente | Respuestas aprobadas por la empresa |
 | DC-10 WhatsApp | En curso | Número verificado y mensaje editable |
-| DC-11 Facebook | Pendiente | Enlace a página oficial |
+| DC-11 Facebook | Integrado, falta URL | Enlace a página oficial |
 | DC-12 Privacidad | Pendiente | Aviso revisado antes de captar datos |
