@@ -85,3 +85,6 @@ form .cta:disabled{opacity:.55;cursor:not-allowed}form [role=alert]{color:#9a331
 .saltar:focus{transform:none}
 main:focus{outline:none}
 @media(max-width:360px){.marca{font-size:19px}.marca img{width:38px}.marca small{font-size:6px}.campos{grid-template-columns:minmax(0,1fr)}.campos>*{grid-column:1/-1}fieldset span{padding:8px}}
+.guardar{display:block;padding:10px 0;color:#254f39;text-decoration:underline;text-underline-offset:4px;font-weight:600;cursor:pointer}
+@media(min-width:768px){.campos label:nth-child(4),.campos label:nth-child(5){grid-column:span 1}.campos button{grid-column:span 2}}
+@media(min-width:1101px) and (max-width:1599px){.hero:before{background-size:min(72%,910px) auto}}

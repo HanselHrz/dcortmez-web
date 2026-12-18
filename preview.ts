@@ -1,29 +1,27 @@
 import {readFileSync,writeFileSync} from "node:fs"
-const read=(file:string)=>readFileSync(file,"utf8")
-const html=read("out/index.html").replaceAll('"/_next/','"out/_next/').replaceAll('/marca.webp','public/marca.webp')
-.replace(/<link[^>]*>/g,tag=>tag.includes('rel="stylesheet"')?'<style>'+read(tag.match(/href="([^"]+)/)![1]).replaceAll('/ruta.svg','public/ruta.svg')+'</style>':'')
-.replaceAll(' crossorigin=""','')
-writeFileSync('vista-local.html',html)
-writeFileSync('vista-movil.html','<body style="background:#ddd"><iframe width="390" height="844" style="display:block;margin:auto;border:0;background:white" src="vista-local.html"></iframe>')
-import ts from "typescript"
-function offline(){
-  const form=document.querySelector("form")!
-  const summary=form.querySelector("[aria-live]")!
-  const date=form.querySelector<HTMLInputElement>('[name="Fecha"]')!
-  const today=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Tegucigalpa"}).format(new Date())
-  date.min=today()
-  document.querySelectorAll<HTMLAnchorElement>("[data-tipo]").forEach(a=>a.onclick=()=>{
-    form.querySelector<HTMLInputElement>('input[value="'+a.dataset.tipo+'"]')?.click()
-  })
-  document.querySelector<HTMLAnchorElement>("#destinos a")!.onclick=()=>form.querySelector<HTMLInputElement>('[name="Origen"]')!.focus({preventScroll:true})
-  form.oninput=()=>summary.replaceChildren()
-  form.onsubmit=e=>{
-    e.preventDefault()
-    date.min=today()
-    if(!form.reportValidity())return
-    summary.className="resumen"
-    summary.textContent="Resumen del viaje\n"+Array.from(new FormData(form),([k,v])=>k+": "+String(v).trim()).join("\n")
-  }
-}
-const script=ts.transpileModule("("+offline.toString()+")()",{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText
-writeFileSync("vista-local.html",html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,"").replace("</body>",()=>"<script>"+script+"</script></body>"))
+import {build} from "esbuild"
+const read=(path:string)=>readFileSync(path,"utf8")
+const data=(file:string,mime:string)=>"data:"+mime+";base64,"+readFileSync("out/"+file).toString("base64")
+const logo=data("marca.webp","image/webp")
+const ruta=data("ruta.svg","image/svg+xml")
+const css=[...read("out/index.html").matchAll(/<link[^>]+>/g)]
+  .filter(([tag])=>tag.includes('rel="stylesheet"'))
+  .map(([tag])=>read("out"+tag.match(/href="([^"]+)"/)![1]))
+  .join("\n").replaceAll("/ruta.svg",ruta)
+const bundle=await build({
+  stdin:{loader:"tsx",resolveDir:process.cwd(),contents:`
+    import {createRoot} from "react-dom/client"
+    import Home from "./app/page"
+    createRoot(document.getElementById("root")).render(<Home/>)
+  `},
+  plugins:[{name:"offline",setup(api){
+    api.onResolve({filter:/^next\/script$/},()=>({path:"script",namespace:"offline"}))
+    api.onLoad({filter:/.*/,namespace:"offline"},()=>({contents:"export default function Script(){return null}"}))
+  }}],
+  define:{"process.env":'{"NODE_ENV":"production"}',"process.env.NODE_ENV":'"production"'},
+  bundle:true,write:false,minify:true,jsx:"automatic",platform:"browser"
+})
+const js=bundle.outputFiles[0].text.replaceAll("/marca.webp",logo).replaceAll("</script","<\\/script")
+const html=`<!doctype html><html lang="es-HN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; img-src data:; object-src 'none'; base-uri 'none'"><title>D’Cortmez · Demostración</title><style>${css}</style></head><body><div id="root"></div><script>${js}</script></body></html>`
+writeFileSync("vista-local.html",html)
+writeFileSync("vista-movil.html",'<body style="background:#ddd"><iframe title="D’Cortmez" width="390" height="844" style="display:block;margin:auto;border:0;background:white" src="vista-local.html"></iframe>')

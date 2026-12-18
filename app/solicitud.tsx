@@ -15,6 +15,15 @@ export default function Solicitud(){
   const mensaje=datos?Object.entries(datos).map(([k,v])=>(k==="Telefono"?"Teléfono":k)+": "+v).join("\n"):""
   const phone=numero(process.env.NEXT_PUBLIC_WHATSAPP)
   const clave=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()
+  function guardar(){
+    if(!datos)return
+    const texto="D’Cortmez · Resumen de viaje\n\n"+mensajeWhatsApp(datos)+"\n\nEste resumen no confirma una reserva ni un precio."
+    const link=document.createElement("a")
+    link.href=URL.createObjectURL(new Blob(["\uFEFF",texto],{type:"text/plain;charset=utf-8"}))
+    link.download="viaje-"+datos.Fecha+".txt"
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+  }
   return <form id="viaje" method="post" aria-labelledby="titulo" onChange={()=>{setDatos(undefined);setError("")}} onSubmit={e=>{
     e.preventDefault()
     const raw=Object.fromEntries(new FormData(e.currentTarget))
@@ -49,12 +58,13 @@ export default function Solicitud(){
     </div>
     {error && <p role="alert">{error}</p>}
     <div aria-live="polite">{mensaje && <div className="resumen"><strong>Resumen del viaje</strong><p>{mensaje}</p>
+      <button type="button" className="guardar" onClick={guardar}>Guardar resumen del viaje</button>
       {clave && datos && <Envio key={mensaje} datos={datos} clave={clave}/>}
       {phone && datos && <button type="button" className="cta" onClick={()=>{
         medir("whatsapp_click")
         window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(mensajeWhatsApp(datos)),"_blank","noopener,noreferrer")
       }}>Continuar a WhatsApp</button>}
     </div>}</div>
-    <p>{clave?"Revisa los datos antes de enviar. La solicitud no confirma una reserva.":phone?"Envía tu solicitud en WhatsApp y espera la confirmación de la empresa.":"Vista previa disponible. El envío por WhatsApp aún no está habilitado."}</p>
+    <p>{clave?"Revisa los datos antes de enviar. La solicitud no confirma una reserva.":phone?"Envía tu solicitud en WhatsApp y espera la confirmación de la empresa.":"Demostración sin envío. Usa datos de prueba y guarda el recorrido en tu dispositivo."}</p>
   </form>
 }
