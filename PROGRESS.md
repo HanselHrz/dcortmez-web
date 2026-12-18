@@ -8,3 +8,4 @@ DC-08, DC-10 y DC-11. Contacto y pie corporativo. Mapa de ciudad y canales opcio
 
 Sprint 2 · DC-06 y DC-07. Formulario y API integrados en código. 24 pruebas aprobadas con servicios simulados. TypeScript y exportación correctos. Faltan claves, proveedor de correo, pruebas reales y revisión de privacidad.
 Sprint 2 · Microsoft Graph. Plantillas para equipo y cliente, referencia, avisos de fallo parcial. 30 pruebas con servicios simulados, compilación y tipos correctos. Pendientes credenciales, despliegue privado, verificación de buzones y entrega real.
+Sprint 2 · Seguridad y privacidad. 35 pruebas locales, tipos y build correctos. Verificados out/_headers y ambos enlaces de privacidad. Pendiente validación en Cloudflare y aprobación del aviso.

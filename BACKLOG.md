@@ -12,4 +12,4 @@
 | DC-09 Preguntas | Pendiente | Respuestas aprobadas por la empresa |
 | DC-10 WhatsApp | En curso | Número verificado y mensaje editable |
 | DC-11 Facebook | Integrado, falta URL | Enlace a página oficial |
-| DC-12 Privacidad | Pendiente | Aviso revisado antes de captar datos |
+| DC-12 Privacidad | Aviso implementado, pendiente de revisión | Aviso revisado antes de captar datos |

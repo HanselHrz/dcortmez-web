@@ -8,3 +8,4 @@
 
 - Validación Zod compartida, teléfono, límite de carga, verificación Turnstile y envío web configurable.
 - Se añadió correo al formulario, servicio privado de Microsoft 365 y referencia para cada solicitud aceptada.
+- Límite de solicitudes, controles de origen, cabeceras HTTP, aviso de privacidad y reducción de datos en enlaces de WhatsApp.

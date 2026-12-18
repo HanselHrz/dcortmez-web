@@ -1,3 +1,4 @@
+import Privacidad from "./privacidad"
 import Contacto from "./contacto"
 import Explorar from "./explorar"
 import { ArrowUpRight, MapPin, Plus } from "lucide-react"
@@ -44,7 +45,8 @@ export default function Home(){
         </section>
       </div>
       <Contacto/>
+      <Privacidad/>
     </main>
-    <footer className="wrap flex flex-wrap items-center justify-between gap-4"><Marca/><span>© {new Date().getFullYear()} Inversiones D’Cortmez S. de R. L.</span><a href="#inicio">Volver arriba ↑</a></footer>
+    <footer className="wrap flex flex-wrap items-center justify-between gap-4"><Marca/><span>© {new Date().getFullYear()} Inversiones D’Cortmez S. de R. L.</span><a href="#privacidad">Privacidad</a><a href="#inicio">Volver arriba ↑</a></footer>
   </>
 }

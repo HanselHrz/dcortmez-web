@@ -1,4 +1,5 @@
 "use client"
+import {mensajeWhatsApp} from "../shared/whatsapp"
 import {numero} from "./canales"
 
 import {useState} from "react"
@@ -34,6 +35,7 @@ export default function Solicitud(){
         {["Cotización","Reserva"].map((tipo,i)=><label key={tipo}><input type="radio" name="Solicitud" value={tipo} defaultChecked={!i} className="sr-only"/><span>{tipo}</span></label>)}
       </fieldset>
     </div>
+    <p>Usa localidades para indicar tu ruta. Evita datos sensibles. <a className="underline" href="#privacidad">Consulta el aviso de privacidad</a>.</p>
     <div className="campos grid grid-cols-2 gap-4 md:grid-cols-3">
       <label className="col-span-2 md:col-span-1">Nombre<input name="Nombre" placeholder="Tu nombre" autoComplete="name" required maxLength={80} pattern=".*\S.*"/></label>
       <label className="col-span-2 md:col-span-1">Teléfono<input name="Telefono" type="tel" autoComplete="tel" placeholder="+504 0000 0000" required minLength={8} maxLength={24}/></label>
@@ -47,7 +49,7 @@ export default function Solicitud(){
     {error && <p role="alert">{error}</p>}
     <div aria-live="polite">{mensaje && <div className="resumen"><strong>Resumen del viaje</strong><p>{mensaje}</p>
       {clave && datos && <Envio key={mensaje} datos={datos} clave={clave}/>}
-      {phone && <a className="cta" href={"https://wa.me/"+phone+"?text="+encodeURIComponent(mensaje.split("\n").filter(line=>!line.startsWith("Correo:")).join("\n"))} target="_blank" rel="noopener noreferrer">Continuar a WhatsApp</a>}
+      {phone && datos && <a className="cta" href={"https://wa.me/"+phone+"?text="+encodeURIComponent(mensajeWhatsApp(datos))} target="_blank" rel="noopener noreferrer">Continuar a WhatsApp</a>}
     </div>}</div>
     <p>{clave?"Revisa los datos antes de enviar. La solicitud no confirma una reserva.":phone?"Envía tu solicitud en WhatsApp y espera la confirmación de la empresa.":"Vista previa disponible. El envío por WhatsApp aún no está habilitado."}</p>
   </form>
