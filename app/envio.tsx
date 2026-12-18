@@ -44,7 +44,7 @@ export default function Envio({datos,clave}:{datos:Viaje,clave:string}){
         setEstado("recibida")
         return
       }
-      setAviso(r.status===403?"Repite la verificación.":r.status===400?"Revisa los datos y la fecha de salida.":r.status===503?"El envío está temporalmente deshabilitado.":"No pudimos confirmar la recepción. Consulta con la empresa antes de repetir el envío.")
+      setAviso(r.status===429?"Has alcanzado el límite de solicitudes. Espera un minuto antes de volver a intentar.":r.status===403?"Repite la verificación.":r.status===400?"Revisa los datos y la fecha de salida.":r.status===503?"El envío está temporalmente deshabilitado.":"No pudimos confirmar la recepción. Consulta con la empresa antes de repetir el envío.")
     }catch{
       setAviso("No pudimos confirmar la recepción. Consulta con la empresa antes de repetir el envío.")
     }

@@ -13,5 +13,15 @@
       "binding": "CORREO",
       "service": "dcortmez-correo"
     }
+  ],
+  "ratelimits": [
+    {
+      "name": "SOLICITUDES",
+      "namespace_id": "618201",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
   ]
 }

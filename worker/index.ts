@@ -1,6 +1,7 @@
 import {viaje} from "../shared/viaje.ts"
 
 type Entorno={
+  SOLICITUDES?:{limit:(input:{key:string})=>Promise<{success:boolean}>}
   TURNSTILE_SECRET?:string
   CORREO?:{fetch:(request:Request)=>Promise<Response>}
 }
@@ -27,11 +28,31 @@ async function leer(request:Request){
 
 export default {
   async fetch(request:Request,env:Entorno={}){
+    const response=await procesar(request,env)
+    response.headers.set("Cache-Control","no-store")
+    response.headers.set("X-Content-Type-Options","nosniff")
+    response.headers.set("Content-Security-Policy","default-src 'none'; frame-ancestors 'none'")
+    response.headers.set("Referrer-Policy","no-referrer")
+    if(response.status===429)response.headers.set("Retry-After","60")
+    if(response.status===405)response.headers.set("Allow","POST")
+    return response
+  }
+}
+
+async function procesar(request:Request,env:Entorno){
     const url=new URL(request.url)
     if(url.pathname!=="/api/solicitudes")return error(404,"Ruta desconocida")
     if(request.method!=="POST")return error(405,"Usa POST")
     if(request.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json")
       return error(415,"Se requiere JSON")
+    const origin=request.headers.get("Origin")
+    if(origin!==null && origin!==url.origin)return error(403,"Origen no permitido")
+    const ip=request.headers.get("CF-Connecting-IP")
+    if(!ip || !env.SOLICITUDES)return error(503,"Control de solicitudes no disponible")
+    try{
+      const resultado=await env.SOLICITUDES.limit({key:"viajes:"+ip})
+      if(!resultado.success)return error(429,"Espera un minuto antes de volver a intentar")
+    }catch{return error(503,"Control de solicitudes no disponible")}
     const body=await leer(request).catch(()=>null)
     if(body instanceof Response)return body
     const parsed=viaje.safeParse(body)
@@ -61,5 +82,4 @@ export default {
       }
     }catch{}
     return error(502,"No se pudo verificar la recepción")
-  }
 }
