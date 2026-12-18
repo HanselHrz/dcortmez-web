@@ -1,19 +1,60 @@
+import {viaje} from "../shared/viaje.ts"
+
+type Entorno={
+  TURNSTILE_SECRET?:string
+  CORREO?:{fetch:(request:Request)=>Promise<Response>}
+}
+const limite=8192
+const error=(status:number,message:string)=>Response.json({error:message},{status})
+
+async function leer(request:Request){
+  const reader=request.body?.getReader()
+  if(!reader)return null
+  const bytes=new Uint8Array(limite)
+  let size=0
+  while(true){
+    const {done,value}=await reader.read()
+    if(done)break
+    if(size+value.length>limite){
+      void reader.cancel().catch(()=>{})
+      return error(413,"Solicitud demasiado grande")
+    }
+    bytes.set(value,size)
+    size+=value.length
+  }
+  return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes.subarray(0,size)))
+}
+
 export default {
- async fetch(request:Request){
-   const error=(status:number,message:string)=>Response.json({error:message},{status})
-   if(new URL(request.url).pathname!=="/api/solicitudes")return error(404,"Ruta desconocida")
-   if(request.method!=="POST")return error(405,"Usa POST")
-   if(request.headers.get("content-type")?.split(";")[0]!=="application/json")return error(415,"Se requiere JSON")
-   const data=await request.json().catch(()=>null) as Record<string,unknown>|null
-   if(!data || !["Cotización","Reserva"].includes(String(data.Solicitud)) ||
-     !["Nombre","Origen","Destino"].every(key=>{
-        const v=data[key]
-        return typeof v==="string" && v.trim().length>0 && v.length<=100
-     }) || typeof data.Pasajeros!=="number" || !Number.isSafeInteger(data.Pasajeros) || data.Pasajeros<1 ||
-     typeof data.Fecha!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(data.Fecha) ||
-     !Number.isFinite(Date.parse(data.Fecha)) || new Date(data.Fecha).toISOString().slice(0,10)!==data.Fecha)
-     return error(400,"Revisa los datos del viaje")
-   // Activar solo después de integrar protección antispam y entrega de correo.
-   return error(503,"Envío de correo pendiente de configuración")
- }
+  async fetch(request:Request,env:Entorno={}){
+    const url=new URL(request.url)
+    if(url.pathname!=="/api/solicitudes")return error(404,"Ruta desconocida")
+    if(request.method!=="POST")return error(405,"Usa POST")
+    if(request.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json")
+      return error(415,"Se requiere JSON")
+    const body=await leer(request).catch(()=>null)
+    if(body instanceof Response)return body
+    const parsed=viaje.safeParse(body)
+    if(!parsed.success)return error(400,"Revisa los datos del viaje")
+    if(!env.TURNSTILE_SECRET || !env.CORREO)return error(503,"Envío no disponible")
+    const token=request.headers.get("X-Turnstile-Token")
+    if(!token || token.length>2048)return error(403,"Verificación requerida")
+    try{
+      const response=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{
+        method:"POST",signal:AbortSignal.timeout(6000),
+        body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:token})
+      })
+      if(!response.ok)return error(503,"Verificación no disponible")
+      const check=await response.json()
+      if(check.success!==true || check.hostname!==url.hostname || check.action!=="solicitud")
+        return error(403,"Verificación inválida")
+    }catch{return error(503,"Verificación no disponible")}
+    try{
+      const result=await env.CORREO.fetch(new Request("https://correo/solicitudes",{
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(parsed.data)
+      }))
+      if(result.status===202)return Response.json({recibida:true},{status:202})
+    }catch{}
+    return error(502,"No se pudo verificar la recepción")
+  }
 }
