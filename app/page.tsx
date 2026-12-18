@@ -17,6 +17,7 @@ function Marca(){
 }
 export default function Home(){
   return <>
+    <a className="saltar" href="#principal">Saltar al contenido</a>
     <header id="inicio" className="wrap flex flex-wrap items-center justify-between">
       <Marca/>
       <nav aria-label="Principal" className="flex justify-between gap-6 lg:gap-10">
@@ -24,7 +25,7 @@ export default function Home(){
       </nav>
       <a className="cta" href="#viaje">Cotizar <ArrowUpRight size={18}/></a>
     </header>
-    <main>
+    <main id="principal" tabIndex={-1}>
       <section className="hero">
         <div className="wrap">
           <div className="intro">

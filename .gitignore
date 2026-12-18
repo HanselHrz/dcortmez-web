@@ -9,3 +9,5 @@ next-env.d.ts
 vista-local.html
 vista-movil.html
 !.env.example
+test-results/
+playwright-report/
