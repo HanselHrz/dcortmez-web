@@ -53,7 +53,12 @@ export default {
       const result=await env.CORREO.fetch(new Request("https://correo/solicitudes",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(parsed.data)
       }))
-      if(result.status===202)return Response.json({recibida:true},{status:202})
+      if(result.status===503)return error(503,"Correo no disponible")
+      if(result.status===202){
+        const {folio,acuse}=await result.json()
+        if(typeof folio==="string" && /^[A-F0-9]{8}-[A-F0-9]{4}$/.test(folio))
+          return Response.json({recibida:true,folio,acuse:acuse===true},{status:202})
+      }
     }catch{}
     return error(502,"No se pudo verificar la recepción")
   }

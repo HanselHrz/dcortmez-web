@@ -1,7 +1,7 @@
 import {test} from "node:test"
 import assert from "node:assert/strict"
 import worker from "../worker/index.ts"
-const data={Solicitud:"Reserva",Nombre:"Prueba",Telefono:"9999-0000",Origen:"A",Destino:"B",Fecha:"2099-02-01",Pasajeros:2}
+const data={Solicitud:"Reserva",Nombre:"Prueba",Correo:"prueba@example.org",Telefono:"9999-0000",Origen:"A",Destino:"B",Fecha:"2099-02-01",Pasajeros:2}
 for(const [name,changes,status] of [
  ["reserva sin servicio de correo",{},503],
  ["cotización sin servicio de correo",{Solicitud:"Cotización"},503],
@@ -41,10 +41,10 @@ for(const [nombre,token,ok,host,action,delivery,status] of [
   const llamadas:unknown[]=[]
   const response=await worker.fetch(req(JSON.stringify(data),token),{TURNSTILE_SECRET:"test",CORREO:{async fetch(r){
     llamadas.push(await r.json())
-    return new Response(null,{status:delivery})
+    return Response.json({folio:"ABCDEF12-1234",acuse:true},{status:delivery})
   }}})
   assert.equal(response.status,status)
   assert.deepEqual(llamadas,status===403?[]:[{...data,Telefono:"99990000"}])
-  if(status===202)assert.deepEqual(await response.json(),{recibida:true})
+  if(status===202)assert.deepEqual(await response.json(),{recibida:true,folio:"ABCDEF12-1234",acuse:true})
 })
 
