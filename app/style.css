@@ -51,3 +51,21 @@ details p{margin-top:12px}
   form{margin-top:-28px;padding:20px 16px}.campos{gap:14px 10px}.campos input{padding:0 6px}
   .lower{padding:48px 0}fieldset{width:100%}fieldset label{flex:1;text-align:center}
 }
+
+.explorar section{margin-top:64px}
+section[id],form{scroll-margin-top:20px}
+.explorar h2{margin:8px 0 24px}
+.explorar article{border:1px solid #d6dfd5;border-radius:20px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;align-items:start}
+.explorar h3{font-size:22px;font-weight:700;margin:16px 0 8px}
+.explorar article p{margin-bottom:22px}
+.explorar article a{margin-top:auto;display:flex;align-items:center;gap:10px;font-weight:700;color:#416821}
+.explorar article a:hover{text-decoration:underline}
+#destinos{background:var(--ink);color:white;border-radius:22px;padding:clamp(24px,4vw,52px)}
+#destinos small{color:var(--lime)}
+#destinos p{color:#e4f1e9;max-width:60ch}
+#destinos h2{margin-bottom:12px}
+figure svg{width:100%;border-radius:16px}
+figcaption{font-weight:700;margin-top:10px}
+#galeria p{max-width:none;margin-top:14px;font-size:14px}
+@media(max-width:1000px){header nav{order:3;width:100%;gap:8px;flex-wrap:wrap}}
+@media(max-width:520px){header nav{font-size:12px;justify-content:center;column-gap:14px}.explorar section{margin-top:38px}}

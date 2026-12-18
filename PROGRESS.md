@@ -3,3 +3,4 @@ Git local, instalación desde caché, exportación estática y validación TypeS
 Next dev anunció disponibilidad pero la conexión local agotó el tiempo. Pendiente verificar HTTP y vista móvil. Sin registro npm accesible, quedan pendientes Wrangler, Playwright, Motion y shadcn/ui. Revisar @types/node 24 al recuperar conexión.
 Siguiente entrega: identidad visual y navegación de DC-01.
 Portada, navegación, resumen de solicitud y preguntas frecuentes implementados. Chrome local en escritorio y marco de 390 px verificados, incluido el salto a Cotizar en móvil. Pendiente verificar resumen interactivo por HTTP, integración y contenido comercial. Build y 6 pruebas correctos.
+DC-03 a DC-05. Servicios, consulta de cobertura y galería ilustrada. Chrome confirmó el salto desde Servicios con Reserva activa en la vista sin servidor. Esta vista usa lógica local independiente de React. Falta validar por HTTP. Compilación y tipos correctos, 6 pruebas aprobadas.

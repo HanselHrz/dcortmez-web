@@ -1,3 +1,4 @@
+import Explorar from "./explorar"
 import { ArrowUpRight, MapPin, Plus } from "lucide-react"
 import Solicitud from "./solicitud"
 
@@ -17,7 +18,7 @@ export default function Home(){
     <header id="inicio" className="wrap flex flex-wrap items-center justify-between">
       <Marca/>
       <nav aria-label="Principal" className="flex justify-between gap-6 lg:gap-10">
-        <a href="#viaje">Planifica tu viaje</a><a href="#empresa">Nosotros</a><a href="#preguntas">Preguntas frecuentes</a>
+        <a href="#servicios">Servicios</a><a href="#destinos">Destinos</a><a href="#galeria">Galería</a><a href="#empresa">Nosotros</a><a href="#preguntas">Preguntas</a>
       </nav>
       <a className="cta" href="#viaje">Cotizar <ArrowUpRight size={18}/></a>
     </header>
@@ -32,6 +33,7 @@ export default function Home(){
         </div>
       </section>
       <div className="wrap"><Solicitud/></div>
+      <Explorar/>
       <div className="wrap lower grid gap-10 md:grid-cols-2">
         <section id="empresa"><small>Desde 2019</small><h2>Somos D’Cortmez</h2>
           <p>Inversiones D’Cortmez S. de R. L. nació en Tegucigalpa el 24 de abril de 2019. Para organizar el transporte de tu grupo, revisamos contigo el recorrido, la fecha y la cantidad de pasajeros.</p>
