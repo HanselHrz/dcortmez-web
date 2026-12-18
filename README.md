@@ -16,7 +16,7 @@ POST /api/solicitudes recibe JSON con Solicitud, Nombre, Telefono, Correo, Orige
 
 Faltan contenidos oficiales, secciones corporativas, Meta, plantilla de cotización, configuración de dominio y buzón, analítica, sitemap, pruebas móviles y publicación. Retirar noindex solo al publicar.
 Con el archivo de bloqueo usa npm ci en instalaciones nuevas. La vista local se inicia con npm run dev -- --hostname 127.0.0.1. La vista del Worker usa npx wrangler@4 y requiere acceso al registro si no está en caché. Consulta PROGRESS.md y BACKLOG.md para el seguimiento.
-Después de npm run build ejecuta node preview.ts para generar las dos vistas locales. Mantén out y public junto a los HTML. Para validar interacciones usa el servidor HTTP.
+Después de npm run build ejecuta node preview.ts para generar las dos vistas locales. vista-local.html es autónomo. Para usar vista-movil.html conserva ambos HTML en la misma carpeta. Para validar interacciones usa el servidor HTTP.
 
 ## Contacto público
 Copia .env.example a .env.local y completa únicamente canales aprobados por la empresa. Todos los valores se publican en el HTML generado. Usa prefijo internacional en los teléfonos y una URL HTTPS de la página de Facebook. Indica la calle y colonia en CONTACTO_DIRECCION, sin repetir Tegucigalpa, Honduras. Si falta la dirección, el enlace muestra la ciudad. Los campos vacíos quedan ocultos. Vuelve a compilar con npm run build y regenera las vistas con node preview.ts. La vista sin servidor solo prepara el resumen del formulario.
@@ -36,3 +36,5 @@ Deja INDEX_SITE=false en pruebas. En producción, define SITE_URL con el dominio
 GA4_ID admite un identificador G- de flujo web. La medición se activa solo en el origen publicado y con aceptación del visitante. El control al final de la página permite rechazar o revocar la elección. Se guarda la preferencia en el navegador. Desactiva la medición mejorada de formularios y enlaces salientes en el flujo de GA4 para evitar eventos automáticos adicionales.
 Comprueba en el entorno autorizado los eventos page_view, generate_lead (API 202 con recibida verdadera) y whatsapp_click (intención de abrir el chat). Marca generate_lead como evento clave. Ninguno equivale a una reserva confirmada. Antes de publicar revisa el aviso de privacidad y verifica que el navegador no envíe datos de la solicitud a la analítica.
 Consulta ENTREGA.md para ejecutar npm run calidad, preparar GitHub Actions y verificar o revertir una publicación.
+
+Usa npm run demo para crear vista-local.html con el formulario React y los recursos integrados. No envía solicitudes. Antes de desplegar, el flujo comprueba el dominio, la presencia de la clave pública y los formatos de contacto con node preflight.ts --validar-publicacion. Esto no comprueba credenciales reales.

@@ -59,8 +59,7 @@ jobs:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           GA4_ID: ${{ vars.GA4_ID }}
         run: |
-          test -n "$SITE_URL"
-          test -n "$NEXT_PUBLIC_TURNSTILE_SITE_KEY"
+          node preflight.ts --validar-publicacion
           npm run build
           npm run empaquetar
       - name: Publicar servicio de correo y sitio

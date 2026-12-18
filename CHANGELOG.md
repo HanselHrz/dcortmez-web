@@ -11,3 +11,4 @@
 - Límite de solicitudes, controles de origen, cabeceras HTTP, aviso de privacidad y reducción de datos en enlaces de WhatsApp.
 - Metadatos por entorno, WebP, sitemap, robots y medición opcional con consentimiento.
 - Navegación por teclado, ajustes a 320 px, Playwright, axe, empaquetado local, flujo de calidad y publicación manual.
+- Demo HTML autónoma, descarga del resumen sin campos de contacto y validación previa al despliegue.

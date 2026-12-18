@@ -21,3 +21,5 @@ Registra los identificadores de las versiones anteriores antes de empezar. Compr
 3. Para un destino vacío, configura origin con la URL verificada y ejecuta git push -u origin main. Compara git rev-parse HEAD con git ls-remote origin refs/heads/main.
 4. Comprueba que el flujo del mismo SHA termine con calidad aprobada y publicar omitido. Para repetirlo manualmente deja publicar desactivado.
 5. Configura la protección de main para exigir una solicitud de cambios y el control calidad. Bloquea eliminaciones y envíos forzados. Comprueba las opciones disponibles en la cuenta y registra las restricciones pendientes antes de activar production.
+
+Usa npm run demo para crear vista-local.html con el formulario React y los recursos integrados. No envía solicitudes. Antes de desplegar, el flujo comprueba el dominio, la presencia de la clave pública y los formatos de contacto con node preflight.ts --validar-publicacion. Esto no comprueba credenciales reales.
