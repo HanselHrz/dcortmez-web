@@ -10,3 +10,4 @@
 - Se añadió correo al formulario, servicio privado de Microsoft 365 y referencia para cada solicitud aceptada.
 - Límite de solicitudes, controles de origen, cabeceras HTTP, aviso de privacidad y reducción de datos en enlaces de WhatsApp.
 - Metadatos por entorno, WebP, sitemap, robots y medición opcional con consentimiento.
+- Navegación por teclado, ajustes a 320 px, Playwright, axe, empaquetado local, flujo de calidad y publicación manual.
