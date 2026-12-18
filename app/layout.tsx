@@ -1,8 +1,10 @@
+import Analitica from "./analitica"
 import "./style.css"
 import type {Metadata} from "next"
 import type {ReactNode} from "react"
 import {origen} from "../shared/seo"
 
+const ga=process.env.GA4_ID?.trim()
 const title="Transporte para grupos en Tegucigalpa | D’Cortmez"
 const description="Cotiza el transporte de tu grupo con D’Cortmez. Indica origen, destino, fecha y pasajeros para consultar precio y disponibilidad en Tegucigalpa, Honduras."
 const verificacion=process.env.GOOGLE_SITE_VERIFICATION?.trim()
@@ -29,5 +31,6 @@ export default function Layout({children}:{children:ReactNode}){
   return <html lang="es-HN"><body>
     {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>}
     {children}
+    {origen && ga && /^G-[A-Z0-9]{6,20}$/.test(ga) && <Analitica id={ga} origen={origen}/>}
   </body></html>
 }

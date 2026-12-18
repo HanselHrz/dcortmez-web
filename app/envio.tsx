@@ -1,4 +1,5 @@
 "use client"
+import {medir} from "./analitica"
 import Script from "next/script"
 import {useEffect,useRef,useState} from "react"
 import type {Viaje} from "../shared/viaje"
@@ -42,6 +43,7 @@ export default function Envio({datos,clave}:{datos:Viaje,clave:string}){
       if(info?.recibida===true){
         setAviso("Referencia "+info.folio+". "+(info.acuse?"Solicitamos el envío del acuse a tu correo.":"No pudimos verificar el envío del acuse. Guarda la referencia y evita repetir la solicitud."))
         setEstado("recibida")
+        medir("generate_lead")
         return
       }
       setAviso(r.status===429?"Has alcanzado el límite de solicitudes. Espera un minuto antes de volver a intentar.":r.status===403?"Repite la verificación.":r.status===400?"Revisa los datos y la fecha de salida.":r.status===503?"El envío está temporalmente deshabilitado.":"No pudimos confirmar la recepción. Consulta con la empresa antes de repetir el envío.")

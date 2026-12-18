@@ -1,4 +1,5 @@
 "use client"
+import {medir} from "./analitica"
 import {mensajeWhatsApp} from "../shared/whatsapp"
 import {numero} from "./canales"
 
@@ -49,7 +50,10 @@ export default function Solicitud(){
     {error && <p role="alert">{error}</p>}
     <div aria-live="polite">{mensaje && <div className="resumen"><strong>Resumen del viaje</strong><p>{mensaje}</p>
       {clave && datos && <Envio key={mensaje} datos={datos} clave={clave}/>}
-      {phone && datos && <a className="cta" href={"https://wa.me/"+phone+"?text="+encodeURIComponent(mensajeWhatsApp(datos))} target="_blank" rel="noopener noreferrer">Continuar a WhatsApp</a>}
+      {phone && datos && <button type="button" className="cta" onClick={()=>{
+        medir("whatsapp_click")
+        window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(mensajeWhatsApp(datos)),"_blank","noopener,noreferrer")
+      }}>Continuar a WhatsApp</button>}
     </div>}</div>
     <p>{clave?"Revisa los datos antes de enviar. La solicitud no confirma una reserva.":phone?"Envía tu solicitud en WhatsApp y espera la confirmación de la empresa.":"Vista previa disponible. El envío por WhatsApp aún no está habilitado."}</p>
   </form>
