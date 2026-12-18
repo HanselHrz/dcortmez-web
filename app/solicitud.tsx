@@ -4,20 +4,29 @@ import {numero} from "./canales"
 import {useState} from "react"
 import {ArrowRight, Route} from "lucide-react"
 
-function hoy(){
-  return new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Tegucigalpa"}).format(new Date())
-}
+import {viaje,hoy,type Viaje} from "../shared/viaje"
+import Envio from "./envio"
+
 export default function Solicitud(){
-  const [mensaje,setMensaje]=useState("")
+  const [datos,setDatos]=useState<Viaje>()
+  const [error,setError]=useState("")
+  const mensaje=datos?Object.entries(datos).map(([k,v])=>(k==="Telefono"?"Teléfono":k)+": "+v).join("\n"):""
   const phone=numero(process.env.NEXT_PUBLIC_WHATSAPP)
-  const enabled=Boolean(phone)
-  return <form id="viaje" aria-labelledby="titulo" onChange={()=>setMensaje("")} onSubmit={e=>{
+  const clave=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()
+  return <form id="viaje" method="post" aria-labelledby="titulo" onChange={()=>{setDatos(undefined);setError("")}} onSubmit={e=>{
     e.preventDefault()
-    const data=new FormData(e.currentTarget)
-    const fecha=e.currentTarget.elements.namedItem("Fecha") as HTMLInputElement
-    fecha.min=hoy()
-    if(!fecha.reportValidity())return
-    setMensaje(Array.from(data.entries(),([k,v])=>k+": "+String(v).trim()).join("\n"))
+    const raw=Object.fromEntries(new FormData(e.currentTarget))
+    const resultado=viaje.safeParse({...raw,Pasajeros:Number(raw.Pasajeros)})
+    if(!resultado.success){
+      setDatos(undefined)
+      const campo=resultado.error.issues[0].path[0]
+      setError(campo==="Telefono"?"Escribe un teléfono de 8 a 15 dígitos.":campo==="Fecha"?"Selecciona hoy o una fecha futura en Honduras.":"Revisa el campo "+String(campo)+".")
+      const input=e.currentTarget.elements.namedItem(String(campo))
+      if(input instanceof HTMLInputElement)input.focus()
+      return
+    }
+    setError("")
+    setDatos(resultado.data)
   }}>
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 id="titulo" className="flex items-center gap-3"><Route size={26}/>Planifica tu viaje</h2>
@@ -27,15 +36,18 @@ export default function Solicitud(){
     </div>
     <div className="campos grid grid-cols-2 gap-4 md:grid-cols-3">
       <label className="col-span-2 md:col-span-1">Nombre<input name="Nombre" placeholder="Tu nombre" autoComplete="name" required maxLength={80} pattern=".*\S.*"/></label>
+      <label className="col-span-2 md:col-span-1">Teléfono<input name="Telefono" type="tel" autoComplete="tel" placeholder="+504 0000 0000" required minLength={8} maxLength={24}/></label>
       <label>Origen<input name="Origen" placeholder="¿Desde dónde?" required maxLength={100} pattern=".*\S.*"/></label>
       <label>Destino<input name="Destino" placeholder="¿Hacia dónde?" required maxLength={100} pattern=".*\S.*"/></label>
       <label>Fecha de salida<input name="Fecha" type="date" onFocus={e=>e.target.min=hoy()} required/></label>
       <label>Pasajeros<input name="Pasajeros" type="number" min="1" defaultValue="1" required/></label>
-      <button className="cta col-span-2 md:col-span-1">Revisar solicitud <ArrowRight size={18}/></button>
+      <button className="cta col-span-2 md:col-span-3 md:justify-self-end md:w-64">Revisar solicitud <ArrowRight size={18}/></button>
     </div>
+    {error && <p role="alert">{error}</p>}
     <div aria-live="polite">{mensaje && <div className="resumen"><strong>Resumen del viaje</strong><p>{mensaje}</p>
-      {enabled && <a className="cta" href={"https://wa.me/"+phone+"?text="+encodeURIComponent(mensaje)} target="_blank" rel="noopener noreferrer">Continuar a WhatsApp</a>}
+      {clave && datos && <Envio key={mensaje} datos={datos} clave={clave}/>}
+      {phone && <a className="cta" href={"https://wa.me/"+phone+"?text="+encodeURIComponent(mensaje)} target="_blank" rel="noopener noreferrer">Continuar a WhatsApp</a>}
     </div>}</div>
-    <p>{enabled?"Envía tu solicitud en WhatsApp y espera la confirmación de la empresa.":"Vista previa disponible. El envío por WhatsApp aún no está habilitado."}</p>
+    <p>{clave?"Revisa los datos antes de enviar. La solicitud no confirma una reserva.":phone?"Envía tu solicitud en WhatsApp y espera la confirmación de la empresa.":"Vista previa disponible. El envío por WhatsApp aún no está habilitado."}</p>
   </form>
 }

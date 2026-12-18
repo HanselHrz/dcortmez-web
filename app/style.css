@@ -79,3 +79,4 @@ figcaption{font-weight:700;margin-top:10px}
 footer span{font-size:13px;font-weight:400}
 @media(min-width:1001px) and (max-width:1170px){header nav{gap:16px}}
 @media(max-width:520px){header nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:14px;gap:0}header nav a{padding:10px 0}}
+form .cta:disabled{opacity:.55;cursor:not-allowed}form [role=alert]{color:#9a331c;font-weight:600}.resumen .cta{margin-top:8px}

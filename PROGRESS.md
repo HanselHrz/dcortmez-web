@@ -5,3 +5,5 @@ Siguiente entrega: identidad visual y navegación de DC-01.
 Portada, navegación, resumen de solicitud y preguntas frecuentes implementados. Chrome local en escritorio y marco de 390 px verificados, incluido el salto a Cotizar en móvil. Pendiente verificar resumen interactivo por HTTP, integración y contenido comercial. Build y 6 pruebas correctos.
 DC-03 a DC-05. Servicios, consulta de cobertura y galería ilustrada. Chrome confirmó el salto desde Servicios con Reserva activa en la vista sin servidor. Esta vista usa lógica local independiente de React. Falta validar por HTTP. Compilación y tipos correctos, 6 pruebas aprobadas.
 DC-08, DC-10 y DC-11. Contacto y pie corporativo. Mapa de ciudad y canales opcionales. Pendientes datos públicos aprobados. 11 pruebas, tipos y compilación correctos.
+
+Sprint 2 · DC-06 y DC-07. Formulario y API integrados en código. 24 pruebas aprobadas con servicios simulados. TypeScript y exportación correctos. Faltan claves, proveedor de correo, pruebas reales y revisión de privacidad.
