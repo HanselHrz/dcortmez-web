@@ -1,3 +1,4 @@
+import Navegacion from "./navegacion"
 import Privacidad from "./privacidad"
 import Contacto from "./contacto"
 import Explorar,{Accion} from "./explorar"
@@ -18,12 +19,9 @@ function Marca(){
 export default function Home(){
   return <>
     <a className="saltar" href="#principal">Saltar al contenido</a>
-    <header id="inicio" className="wrap flex flex-wrap items-center justify-between">
+    <header id="inicio" className="wrap flex items-center justify-between">
       <Marca/>
-      <nav aria-label="Principal" className="flex justify-between gap-6 lg:gap-10">
-        <a href="#servicios">Servicios</a><a href="#destinos">Destinos</a><a href="#flota">Flota</a><a href="#empresa">Nosotros</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
-      </nav>
-      <Accion className="cta">Cotizar <ArrowUpRight size={18}/></Accion>
+      <Navegacion/>
     </header>
     <main id="principal" tabIndex={-1}>
       <section className="hero">

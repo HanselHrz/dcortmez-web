@@ -15,3 +15,4 @@ Fase 1 (2026-12-18). Base aa6f9a3, 16 commits originales, git fsck correcto. Sin
 Entrega local. 38 pruebas Node y 12 de navegador, tipos, compilación y empaquetado de ambos Workers aprobados. Falta remoto GitHub y configuración real del dominio, contactos, Cloudflare y Microsoft 365.
 V2 · Portada ilustrativa generada, foto del uniforme y cuatro servicios. Selección de servicio, regreso y contacto por pasos. 40 pruebas Node y 12 de navegador aprobadas. Sin publicación. Confirmar datos de contacto y unidades comerciales.
 Cotización y reserva con encabezado y acciones propias. Se verificó el cambio sin perder datos a 320, 390, 768 y 1440 px. 40 pruebas Node y 12 de navegador correctas.
+Menú lateral bajo 1100 px. Navegación y cierre verificados en Chrome con teclado y toque simulado. 40 pruebas Node y 16 Playwright aprobadas.

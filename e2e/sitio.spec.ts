@@ -27,9 +27,15 @@ test("navegación, teclado y revisión sin transmisión",async({page})=>{
   await expect(page.locator(".saltar")).toBeFocused()
   await page.keyboard.press("Enter")
   await expect(page.locator("main")).toBeFocused()
-  for(const link of await page.locator("nav a").all()){
+  const menu=page.getByRole("button",{name:"Abrir menú"})
+  const movil=await menu.isVisible()
+  const enlaces=page.locator(movil?"dialog nav a":"nav.horizontal a")
+  await expect(enlaces).toHaveCount(6)
+  for(const link of await enlaces.all()){
+    if(movil)await menu.click()
     const hash=await link.getAttribute("href")
     await link.click()
+    await expect(page.locator("dialog")).toBeHidden()
     await expect(page.locator(hash!)).toBeInViewport()
   }
   await expect(page.locator("#titulo")).toHaveText("Cotiza tu viaje")
@@ -70,4 +76,37 @@ test("accesibilidad automática WCAG A y AA",async({page})=>{
   await page.goto(origin,{waitUntil:"networkidle"})
   const {violations}=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze()
   expect(violations.map(v=>[v.id,v.nodes.map(n=>n.target)])).toEqual([])
+})
+
+test("menú lateral táctil, foco y cambio de ancho",async({browser},info)=>{
+  const width=Number(info.project.name)
+  const page=await browser.newPage({hasTouch:true,viewport:{width,height:740}})
+  try{
+    await page.goto(origin,{waitUntil:"networkidle"})
+    const barra=page.locator("header")
+    expect((await barra.boundingBox())!.height).toBeLessThan(100)
+    const abrir=page.getByRole("button",{name:"Abrir menú"})
+    const panel=page.locator("dialog")
+    if(width>=1100){
+      await expect(abrir).toBeHidden()
+      await expect(page.locator(".horizontal")).toBeVisible()
+      return
+    }
+    await abrir.tap()
+    await expect(panel).toBeVisible()
+    await expect(page.getByRole("button",{name:"Cerrar menú"})).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(abrir).toBeFocused()
+    await abrir.tap()
+    await page.getByRole("button",{name:"Cerrar menú"}).tap()
+    await expect(panel).toBeHidden()
+    await abrir.tap()
+    await page.touchscreen.tap(5,300)
+    await expect(panel).toBeHidden()
+    await abrir.tap()
+    await page.setViewportSize({width:1100,height:740})
+    await expect(panel).toBeHidden()
+    await expect(page.locator(".horizontal")).toBeVisible()
+    expect((await barra.boundingBox())!.height).toBeLessThan(100)
+  }finally{await page.close()}
 })

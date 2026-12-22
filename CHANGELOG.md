@@ -14,3 +14,4 @@
 - Demo HTML autónoma, descarga del resumen sin campos de contacto y validación previa al despliegue.
 - Rediseño verde, imagen de referencia de flota y solicitud por pasos con regreso opcional.
 - Selector de cotización y reserva con iconos, fecha dinámica y resúmenes diferenciados.
+- Cabecera compacta con acceso directo a Cotizar y seis enlaces en el menú lateral.
