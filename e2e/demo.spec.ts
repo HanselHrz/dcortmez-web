@@ -25,7 +25,7 @@ test("demo portátil con descarga privada",async({page})=>{
   await expect(page.locator("input[name=Nombre]")).toBeFocused()
   for(const [campo,valor] of Object.entries({Nombre:"NombrePrivado",Telefono:"98765432",Correo:"persona@example.org"}))
     await page.locator("input[name="+campo+"]").fill(valor)
-  await page.getByRole("button",{name:"Revisar solicitud"}).click()
+  await page.getByRole("button",{name:"Revisar reserva"}).click()
   await expect(page.locator(".resumen")).toContainText("2099-02-02")
   const guardado=page.waitForEvent("download")
   await page.getByText("Guardar resumen del viaje").click()

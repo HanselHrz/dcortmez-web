@@ -136,3 +136,33 @@ footer img{border-radius:50%}
  .intro h1{font-size:48px}
  .intro p{font-size:16px}
 }
+
+/* Selector de solicitud */
+.modos{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f1f5ee;border-radius:16px;padding:5px}
+.modos label{min-width:0}
+.modos span{height:54px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;font-size:16px;color:#365244;font-weight:650}
+.modos input:checked+span{background:#b7da39;color:#15351f;box-shadow:0 2px 5px #17391d15}
+.modos label:last-child input:checked+span{background:#173c28;color:white}
+.modos label:last-child input:checked+span svg{color:#f4d483}
+.presentacion{display:flex;align-items:center;gap:20px;padding:24px;margin-top:20px;border-radius:16px;background:#f3f9e9;border:1px solid #deedc8}
+.presentacion p{margin:6px 0 0;max-width:70ch;font-size:16px}
+.recibo,.calendario{flex:none;width:66px;height:66px;display:grid;place-items:center}
+.recibo{border-radius:50%;background:#dff2b2;color:#31541a}
+.calendario{grid-template-rows:23px 1fr;border-radius:10px;overflow:hidden;color:#173c28;background:white;font-weight:750;font-size:27px}
+.calendario b{background:#f3d07b;width:100%;text-align:center;text-transform:uppercase;letter-spacing:.08em;font-size:11px;line-height:23px}
+[data-modo=reserva] .presentacion{background:#173c28;color:white;border-color:#173c28}
+[data-modo=reserva] .presentacion p{color:#ecf4ea}
+[data-modo=reserva] .campos input[type=date],[data-modo=reserva] .campos input[type=time]{background:#fffbef;border-color:#b3964b}
+[data-modo=reserva] .campos button:not([type=button]){background:#f3d07b;color:#173c28}
+[data-modo=reserva] .resumen{background:#fff9e9;border-left:4px solid #c39a36}
+[data-modo=cotizacion] .campos button:not([type=button]){background:#b7da39;color:#15351f}
+.campos button:not([type=button]):hover{filter:brightness(.94)}
+@media(max-width:600px){
+ .modos{gap:4px}.modos span{gap:5px;font-size:14px;padding:6px;height:48px}
+ .modos .marca-activa{display:none}
+ .presentacion{padding:16px;gap:12px;display:grid;grid-template-columns:50px 1fr}
+ .presentacion>div:last-child{display:contents}
+ .recibo,.calendario{height:50px;width:50px;font-size:20px}
+ .calendario{grid-template-rows:18px 1fr}.calendario b{font-size:9px;line-height:18px}
+ .presentacion h2{font-size:21px}.presentacion p{grid-column:1/-1;margin:0;font-size:15px}
+}

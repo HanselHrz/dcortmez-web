@@ -13,3 +13,4 @@
 - Navegación por teclado, ajustes a 320 px, Playwright, axe, empaquetado local, flujo de calidad y publicación manual.
 - Demo HTML autónoma, descarga del resumen sin campos de contacto y validación previa al despliegue.
 - Rediseño verde, imagen de referencia de flota y solicitud por pasos con regreso opcional.
+- Selector de cotización y reserva con iconos, fecha dinámica y resúmenes diferenciados.

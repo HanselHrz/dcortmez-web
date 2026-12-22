@@ -5,12 +5,16 @@ import {numero} from "./canales"
 
 import {opciones} from "../shared/servicios"
 import {useEffect,useRef,useState} from "react"
-import {ArrowRight, Route} from "lucide-react"
+import {ArrowRight, Calculator, CalendarDays, Check, ReceiptText} from "lucide-react"
 
 import {viaje,hoy,type Viaje} from "../shared/viaje"
 import Envio from "./envio"
 
 export default function Solicitud(){
+  const [modo,setModo]=useState<Viaje["Solicitud"]>("Cotización")
+  const reserva=modo==="Reserva"
+  const [fecha,setFecha]=useState("")
+  const dia=fecha?new Date(fecha+"T12:00:00Z"):null
   const [paso,setPaso]=useState(1)
   const [servicio,setServicio]=useState<string>(opciones[0])
   const [retorno,setRetorno]=useState(false)
@@ -41,7 +45,7 @@ export default function Solicitud(){
     link.click()
     setTimeout(()=>URL.revokeObjectURL(link.href),1000)
   }
-  return <form ref={ref} noValidate id="viaje" method="post" aria-labelledby="titulo" onChange={()=>{setDatos(undefined);setError("")}} onSubmit={e=>{
+  return <form data-modo={reserva?"reserva":"cotizacion"} ref={ref} noValidate id="viaje" method="post" aria-labelledby="titulo" onChange={()=>{setDatos(undefined);setError("")}} onSubmit={e=>{
     e.preventDefault()
     const form=e.currentTarget
     for(const input of form.querySelectorAll<HTMLInputElement>("div[data-activo=true] input")){
@@ -71,11 +75,26 @@ export default function Solicitud(){
     setError("")
     setDatos(resultado.data)
   }}>
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <h2 id="titulo" className="flex items-center gap-3"><Route size={26}/>Planifica tu viaje</h2>
-      <fieldset className="flex"><legend className="sr-only">Tipo de solicitud</legend>
-        {["Cotización","Reserva"].map((tipo,i)=><label key={tipo}><input type="radio" name="Solicitud" value={tipo} defaultChecked={!i} className="sr-only"/><span>{tipo}</span></label>)}
-      </fieldset>
+    <fieldset className="modos">
+      <legend className="sr-only">Tipo de solicitud</legend>
+      {(["Cotización","Reserva"] as const).map(tipo=>
+        <label key={tipo}>
+          <input type="radio" name="Solicitud" value={tipo} checked={tipo===modo} onChange={()=>setModo(tipo)} className="sr-only"/>
+          <span>{tipo==="Reserva"?<CalendarDays size={21}/>:<Calculator size={21}/>}{tipo}
+            {tipo===modo && <Check className="marca-activa" size={17}/>}
+          </span>
+        </label>
+      )}
+    </fieldset>
+    <div className="presentacion" aria-live="polite">
+      {reserva?<div className="calendario" aria-hidden="true">
+        <b>{dia?dia.toLocaleDateString("es-HN",{month:"short",timeZone:"UTC"}):"Salida"}</b>
+        {dia?dia.getUTCDate():<CalendarDays size={27}/>}
+      </div>:<div className="recibo"><ReceiptText size={32}/></div>}
+      <div>
+        <h2 id="titulo">{reserva?"Solicita tu reserva":"Cotiza tu viaje"}</h2>
+        <p>{reserva?"Elige la fecha de salida. Tu reserva quedará pendiente hasta que D’Cortmez confirme la disponibilidad.":"Cuéntanos el recorrido y cuántos viajan. Te enviaremos una propuesta de precio sin compromiso."}</p>
+      </div>
     </div>
     <p>Usa localidades para indicar tu ruta. Evita datos sensibles. <a className="underline" href="#privacidad">Consulta el aviso de privacidad</a>.</p>
     <div className="pasos" aria-live="polite">{datos?"3 · Resumen":paso===1?"1 de 3 · Recorrido":"2 de 3 · Contacto"}</div>
@@ -83,7 +102,7 @@ export default function Solicitud(){
       <label>Servicio<select name="Servicio" value={servicio} onChange={e=>setServicio(e.target.value)}>{opciones.map(o=><option key={o}>{o}</option>)}</select></label>
       <label>Origen<input name="Origen" placeholder="¿Desde dónde?" required maxLength={100} pattern=".*\S.*"/></label>
       <label>Destino<input name="Destino" placeholder="¿Hacia dónde?" required maxLength={100} pattern=".*\S.*"/></label>
-      <label>Fecha de salida<input name="Fecha" type="date" onFocus={e=>e.target.min=hoy()} required/></label>
+      <label>Fecha de salida<input name="Fecha" type="date" onChange={e=>setFecha(e.currentTarget.value)} onFocus={e=>e.target.min=hoy()} required/></label>
       <label>Pasajeros<input name="Pasajeros" type="number" min="1" defaultValue="1" required/></label>
 
       <label>Hora de salida (opcional)<input type="time" name="Hora"/></label>
@@ -98,10 +117,10 @@ export default function Solicitud(){
       <label className="col-span-2 md:col-span-1">Correo electrónico<input name="Correo" type="email" autoComplete="email" maxLength={254} required placeholder="tu@correo.com"/></label>
 
       <button type="button" className="cta" onClick={()=>{setPaso(1);setDatos(undefined);setError("")}}>Volver al viaje</button>
-      <button className="cta">Revisar solicitud <ArrowRight size={18}/></button>
+      <button className="cta">{reserva?"Revisar reserva":"Revisar cotización"} <ArrowRight size={18}/></button>
     </div>
     {error && <p role="alert">{error}</p>}
-    <div aria-live="polite">{mensaje && <div className="resumen"><strong>Resumen del viaje</strong><p>{mensaje}</p>
+    <div aria-live="polite">{mensaje && <div className="resumen"><strong>{reserva?"Solicitud de reserva · Sin confirmar":"Solicitud de cotización · Precio por consultar"}</strong><p>{mensaje}</p>
       <button type="button" className="guardar" onClick={guardar}>Guardar resumen del viaje</button>
       {clave && datos && <Envio key={mensaje} datos={datos} clave={clave}/>}
       {phone && datos && <button type="button" className="cta" onClick={()=>{

@@ -59,6 +59,6 @@ export default function Envio({datos,clave}:{datos:Viaje,clave:string}){
     <div ref={nodo}/>
     {aviso && <p role="alert">{aviso}</p>}
     {estado==="error"?<button type="button" className="cta" onClick={()=>{setAviso("");setEstado("inicio")}}>Repetir verificación</button>:
-      <button type="button" className="cta" onClick={enviar} disabled={!token || estado==="enviando"}>{estado==="enviando"?"Enviando…":"Enviar solicitud"}</button>}
+      <button type="button" className="cta" onClick={enviar} disabled={!token || estado==="enviando"}>{estado==="enviando"?"Enviando…":datos.Solicitud==="Reserva"?"Enviar solicitud de reserva":"Pedir precio"}</button>}
   </div>
 }
