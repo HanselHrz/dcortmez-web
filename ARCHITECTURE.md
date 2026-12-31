@@ -1,3 +1,6 @@
 # Arquitectura
 Next.js genera out/ para Cloudflare Static Assets. El navegador prepara un enlace wa.me si NEXT_PUBLIC_WHATSAPP es válido. El usuario decide si envía el mensaje.
 El cliente y el Worker validan con shared/viaje.ts. El formulario muestra Turnstile tras revisar la solicitud si hay clave pública. El Worker verifica el token, dominio y acción antes de pasar el viaje al servicio privado CORREO. Sin configuración responde 503. Una respuesta 202 solo indica recepción de la solicitud. El Worker privado dcortmez-correo usa Microsoft Graph y genera una referencia por solicitud. Falta configurar y validar el entorno real.
+Los datos comerciales viven en shared/servicios.ts, shared/flota.ts y shared/empresa.ts. El formulario, el esquema de shared/viaje.ts, los correos y los datos estructurados leen esas listas. shared/resumen.ts da el mismo resumen a la pantalla, al correo y a WhatsApp.
+La cotización tiene 3 pasos y la reserva 4. La unidad y el equipamiento son preferencias que solo admite la reserva. Accion emite el evento viaje con la modalidad, el servicio, la cobertura o la unidad elegida.
+Los respaldos institucionales sin tipo definido se muestran solo cuando el sitio no está publicado (INDEX_SITE distinto de true).

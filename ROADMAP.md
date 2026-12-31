@@ -11,3 +11,8 @@
 8. Activar Turnstile y canales de contacto.
 9. Probar accesibilidad, SEO y analítica.
 10. Verificar dominio, HTTPS y entrega de accesos antes de publicar.
+## Siguiente etapa
+1. Recibir del cliente los materiales de TRAZABILIDAD.md y aprobar los textos.
+2. Completar flota, respaldos institucionales y WhatsApp.
+3. Probar Turnstile y el envío real con buzones controlados.
+4. Autorizar dominio, indexación y publicación.

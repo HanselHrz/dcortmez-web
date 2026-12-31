@@ -7,7 +7,7 @@ Ejecuta npm install y conserva el package-lock.json generado. Usa npm run dev pa
 Para habilitar el enlace de WhatsApp define NEXT_PUBLIC_WHATSAPP en .env.local con código de país y solo dígitos. Reinicia o recompila. El visitante debe enviar el mensaje.
 
 ## Envío del formulario
-POST /api/solicitudes recibe JSON con Solicitud, Nombre, Telefono, Correo, Origen, Destino, Fecha y Pasajeros. El token viaja en X-Turnstile-Token. Máximo 8192 bytes para el cuerpo.
+POST /api/solicitudes recibe JSON con Solicitud, Nombre, Telefono, Correo, Origen, Destino, Fecha y Pasajeros. Son opcionales Servicio, Cobertura (Nacional o Internacional), Hora, Regreso y Observaciones. Una reserva admite además Unidad, Unidades (de 1 a 99) y Equipamiento (lista). El token viaja en X-Turnstile-Token. Máximo 8192 bytes para el cuerpo.
 1. Configura TURNSTILE_SECRET como secreto del Worker. Nunca lo incluyas en el cliente.
 2. Conecta CORREO como servicio privado del Worker. Debe aceptar POST /solicitudes con el viaje validado y responder 202 solo tras aceptar la entrega. La implementación está en correo/index.ts.
 3. Configura NEXT_PUBLIC_TURNSTILE_SITE_KEY al compilar. Sin ella se permite revisar la solicitud sin envío web.
@@ -19,7 +19,10 @@ Con el archivo de bloqueo usa npm ci en instalaciones nuevas. La vista local se 
 Después de npm run build ejecuta node preview.ts para generar las dos vistas locales. vista-local.html es autónomo. Para usar vista-movil.html conserva ambos HTML en la misma carpeta. Para validar interacciones usa el servidor HTTP.
 
 ## Contacto público
-Copia .env.example a .env.local y completa únicamente canales aprobados por la empresa. Todos los valores se publican en el HTML generado. Usa prefijo internacional en los teléfonos y una URL HTTPS de la página de Facebook. Indica la calle y colonia en CONTACTO_DIRECCION, sin repetir Tegucigalpa, Honduras. Si falta la dirección, el enlace muestra la ciudad. Los campos vacíos quedan ocultos. Vuelve a compilar con npm run build y regenera las vistas con node preview.ts. La vista sin servidor solo prepara el resumen del formulario.
+El teléfono de llamadas es un dato único en shared/empresa.ts y lo usan el sitio y los correos. Copia .env.example a .env.local y completa únicamente los demás canales aprobados por la empresa. Todos los valores se publican en el HTML generado. Usa prefijo internacional en los teléfonos y una URL HTTPS de la página de Facebook. Indica la calle y colonia en CONTACTO_DIRECCION, sin repetir Tegucigalpa, Honduras. Si falta la dirección, el enlace muestra la ciudad. Los campos vacíos quedan ocultos. Vuelve a compilar con npm run build y regenera las vistas con node preview.ts. La vista sin servidor solo prepara el resumen del formulario.
+
+## Contenido comercial
+shared/servicios.ts define los servicios, shared/flota.ts las unidades y el equipamiento, y shared/empresa.ts el teléfono, los bancos y los respaldos institucionales. No cambies el campo valor de un servicio porque viaja en las solicitudes. Completa capacidad, equipamiento, fotos y respaldos solo con datos confirmados. Consulta TRAZABILIDAD.md.
 
 ## Microsoft 365
 El Worker privado usa Microsoft Graph con credenciales de aplicación. Configura una identidad de Microsoft Entra autorizada para enviar correo (Mail.Send) y limita su alcance al buzón remitente en Exchange. Verifica que no pueda enviar desde otros buzones.

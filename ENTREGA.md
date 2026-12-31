@@ -23,3 +23,8 @@ Registra los identificadores de las versiones anteriores antes de empezar. Compr
 5. Configura la protección de main para exigir una solicitud de cambios y el control calidad. Bloquea eliminaciones y envíos forzados. Comprueba las opciones disponibles en la cuenta y registra las restricciones pendientes antes de activar production.
 
 Usa npm run demo para crear vista-local.html con el formulario React y los recursos integrados. No envía solicitudes. Antes de desplegar, el flujo comprueba el dominio, la presencia de la clave pública y los formatos de contacto con node preflight.ts --validar-publicacion. Esto no comprueba credenciales reales.
+
+## Entrega comercial del 30 de diciembre de 2026
+Revisa TRAZABILIDAD.md antes de publicar. Con INDEX_SITE=true el sitio oculta los respaldos institucionales pendientes.
+Los campos Cobertura, Unidad, Unidades y Equipamiento son nuevos. Publica dcortmez-correo antes que dcortmez, como hace el flujo, porque la versión anterior del Worker de correo los rechaza. Si reviertes, restaura ambos.
+La variable CONTACTO_TELEFONO ya no se usa. Puedes eliminarla del entorno production.
