@@ -3,10 +3,12 @@ import "./style.css"
 import type {Metadata} from "next"
 import type {ReactNode} from "react"
 import {origen} from "../shared/seo"
+import {enlaceTelefono} from "../shared/empresa"
+import {servicios} from "../shared/servicios"
 
 const ga=process.env.GA4_ID?.trim()
-const title="Transporte para grupos en Tegucigalpa | D’Cortmez"
-const description="Cotiza el transporte de tu grupo con D’Cortmez. Indica origen, destino, fecha y pasajeros para consultar precio y disponibilidad en Tegucigalpa, Honduras."
+const title="Transporte de pasajeros en Honduras | D’Cortmez"
+const description="Transporte empresarial, institucional, universitario y turístico en Honduras. Cotiza buses para tu personal, evento o grupo, con viajes nacionales e internacionales."
 const verificacion=process.env.GOOGLE_SITE_VERIFICATION?.trim()
 export const metadata:Metadata={
   title,description,
@@ -22,10 +24,12 @@ export const metadata:Metadata={
 }
 const schema=origen && {"@context":"https://schema.org","@graph":[
   {"@type":"Organization","@id":origen+"/#empresa",name:"D’Cortmez",legalName:"Inversiones D’Cortmez S. de R. L.",
-    url:origen+"/",logo:origen+"/logo.jpeg",foundingDate:"2019-04-24",
+    url:origen+"/",logo:origen+"/logo.jpeg",foundingDate:"2019-04-24",telephone:enlaceTelefono.slice(4),
+    contactPoint:{"@type":"ContactPoint",telephone:enlaceTelefono.slice(4),contactType:"sales",availableLanguage:"es"},
     address:{"@type":"PostalAddress",addressLocality:"Tegucigalpa",addressCountry:"HN"}},
   {"@type":"WebSite",name:"D’Cortmez",url:origen+"/",inLanguage:"es-HN",publisher:{"@id":origen+"/#empresa"}},
-  {"@type":"Service",serviceType:"Transporte para grupos",provider:{"@id":origen+"/#empresa"}}
+  ...servicios.map(s=>({"@type":"Service",name:s.titulo,description:s.descripcion,serviceType:"Transporte de pasajeros",
+    areaServed:{"@type":"Country",name:"Honduras"},provider:{"@id":origen+"/#empresa"}}))
 ]}
 export default function Layout({children}:{children:ReactNode}){
   return <html lang="es-HN"><body>

@@ -9,7 +9,6 @@ export function revisar(env:Record<string,string|undefined>){
       errores.push("SITE_URL")
   }catch{errores.push("SITE_URL")}
   if(!env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim())errores.push("NEXT_PUBLIC_TURNSTILE_SITE_KEY")
-  if(env.CONTACTO_TELEFONO && !numero(env.CONTACTO_TELEFONO))errores.push("CONTACTO_TELEFONO")
   if(env.NEXT_PUBLIC_WHATSAPP && !numero(env.NEXT_PUBLIC_WHATSAPP))errores.push("NEXT_PUBLIC_WHATSAPP")
   if(env.CONTACTO_CORREO && !correo(env.CONTACTO_CORREO))errores.push("CONTACTO_CORREO")
   if(env.CONTACTO_FACEBOOK && !facebook(env.CONTACTO_FACEBOOK))errores.push("CONTACTO_FACEBOOK")
