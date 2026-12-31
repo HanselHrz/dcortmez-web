@@ -1,6 +1,7 @@
 import {test} from "node:test"
 import assert from "node:assert/strict"
 import correo from "../correo/index.ts"
+import worker from "../worker/index.ts"
 const id="12345678-1234-1234-1234-123456789abc"
 const env={MS_TENANT_ID:id,MS_CLIENT_ID:id,MS_CLIENT_SECRET:"fake",MS_REMITENTE:"web@example.org",MS_DESTINO:"ventas@example.org"}
 const datos={Solicitud:"Reserva",Nombre:"<b>Cliente</b>",Telefono:"99990000",Correo:"persona@example.org",Origen:"A",Destino:"B",Fecha:"2099-01-01",Pasajeros:3}
@@ -41,4 +42,26 @@ for(const [nombre,codes,status] of [
   assert.ok(cliente.body.content.includes(folio))
   assert.ok(!cliente.body.content.includes(datos.Telefono))
   assert.match(cliente.body.content,/no está confirmada/)
+})
+
+test("una reserva con unidades recorre el Worker público y llega a ambos correos",async t=>{
+  const enviados:string[]=[]
+  t.mock.method(globalThis,"fetch",async(url:string,init:RequestInit)=>{
+    if(url.includes("siteverify"))return Response.json({success:true,hostname:"example.org",action:"solicitud"})
+    if(url.includes("sendMail")){enviados.push(JSON.parse(String(init.body)).message.body.content);return new Response(null,{status:202})}
+    return Response.json({access_token:"fake"})
+  })
+  const pedir=(cambios:object)=>worker.fetch(new Request("https://example.org/api/solicitudes",{method:"POST",
+    headers:{"CF-Connecting-IP":"192.0.2.1","Content-Type":"application/json","X-Turnstile-Token":"t"},
+    body:JSON.stringify({...datos,Cobertura:"Internacional",Unidad:"Bus grande",Unidades:2,Equipamiento:["Televisor"],...cambios})}),
+    {SOLICITUDES:{limit:async()=>({success:true})},TURNSTILE_SECRET:"fake",CORREO:{fetch:r=>correo.fetch(r,env)}})
+  assert.equal((await pedir({Unidades:0})).status,400)
+  assert.equal(enviados.length,0)
+  const r=await pedir({})
+  assert.equal(r.status,202)
+  assert.deepEqual(Object.keys(await r.json()),["recibida","folio","acuse"])
+  assert.equal(enviados.length,2)
+  assert.match(enviados[0],/Internacional.*Bus grande.*Televisor/s)
+  assert.match(enviados[1],/Preferencias registradas: Bus grande, Televisor/)
+  assert.match(enviados[1],/no está confirmada/)
 })

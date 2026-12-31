@@ -1,14 +1,6 @@
 import type {Viaje} from "./viaje.ts"
+import {filasViaje} from "./resumen.ts"
 
 export function mensajeWhatsApp(v:Viaje){
-  return [
-    "Solicitud: "+v.Solicitud,
-    ...(v.Servicio?["Servicio: "+v.Servicio]:[]),
-    ...(v.Hora?["Hora: "+v.Hora]:[]),
-    ...(v.Regreso?["Regreso: "+v.Regreso]:[]),
-    "Origen: "+v.Origen,
-    "Destino: "+v.Destino,
-    "Fecha: "+v.Fecha,
-    "Pasajeros: "+v.Pasajeros
-  ].join("\n")
+  return filasViaje(v).map(([campo,valor])=>campo+": "+valor).join("\n")
 }
