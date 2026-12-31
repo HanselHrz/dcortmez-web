@@ -316,6 +316,38 @@ main>.hero,main>#contacto{margin-top:0}
 #contacto .acciones .cta{margin:0}
 #contacto address .telefono{gap:14px;margin-bottom:22px;font-size:clamp(24px,2.6vw,32px);font-weight:750;letter-spacing:-.02em;line-height:1.2;text-decoration:none}
 #contacto .telefono:hover{text-decoration:underline}
+.oficina{display:grid;margin-top:clamp(4px,1.5vw,20px);border-radius:24px;overflow:hidden;background:white;box-shadow:0 18px 50px #173c2817}
+.oficina>div:last-child{padding:clamp(22px,3vw,40px);align-self:center}
+#contacto .oficina h3{font-size:clamp(24px,2.4vw,30px);margin:8px 0 14px}
+.oficina b{display:block;font-weight:700;font-size:18px}
+.oficina dl{margin-top:16px;font-size:15px}
+.oficina dl div{display:flex;flex-wrap:wrap;gap:4px 8px}
+.oficina dt{color:#4d6154}
+.oficina dd{font-weight:650}
+.oficina dd a{text-decoration:underline;text-underline-offset:4px}
+/* --m son los píxeles por metro. --c es la posición horizontal de la oficina. */
+.mapa{--m:1.35px;--c:40%;position:relative;height:320px;overflow:hidden;background:#eef2e6;isolation:isolate}
+.mapa>svg{position:absolute;left:var(--c);top:50%;width:calc(600*var(--m));height:calc(380*var(--m));max-width:none;transform:translate(-50%,-50%);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mapa .bosque{fill:#cfe2b8}
+.mapa .edificios{fill:#d5dccb}
+.mapa .sede{fill:var(--lime);stroke:var(--ink);stroke-width:1.5}
+.mapa .borde{stroke:#c3cdb9}
+.mapa .via{stroke:white}
+.mapa .carretera{stroke:#e6b94f}
+.mapa .filo{stroke:#a87d17}
+.mapa>span,.mapa>strong{position:absolute;left:calc(var(--c) + var(--x)*var(--m));top:calc(50% + var(--y)*var(--m));white-space:nowrap;font-size:13px;line-height:1.2;font-weight:650;color:var(--ink)}
+.mapa>span{padding:4px 8px;border-radius:8px;background:#ffffffeb}
+.mapa .ruta{background:var(--ink);color:white;transform:translate(-50%,-50%)}
+.mapa .lugar{display:flex;align-items:center;gap:5px;transform:translateY(-50%)}
+.mapa>strong{display:flex;flex-direction:column;align-items:center;gap:0;transform:translate(-50%,-100%)}
+.mapa>strong span{padding:8px 13px;border-radius:12px;background:var(--ink);color:white;font-size:15px;font-weight:750;box-shadow:0 8px 22px #0d261852}
+.mapa>strong:after{content:"";border:8px solid transparent;border-top:10px solid var(--ink);border-bottom:0}
+.mapa>i{position:absolute;left:var(--c);top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--ink);border:3px solid white;box-shadow:0 0 0 7px #173c2838}
+#contacto .mapa>a{position:absolute;right:0;bottom:0;padding:4px 9px;background:#ffffffe6;border-radius:8px 0 0;font-size:12px;color:#33483b;text-decoration:underline}
+@media(max-width:599px){.mapa .lugar{width:112px;white-space:normal}}
+@media(min-width:600px){.mapa{--m:1.75px;--c:46%;height:400px}}
+@media(min-width:768px){.oficina{grid-column:1/-1}}
+@media(min-width:900px){.oficina{grid-template-columns:1.45fr 1fr}.mapa{height:100%;min-height:420px}}
 .telefono span span{display:block;font-size:14px;font-weight:600;letter-spacing:0}
 footer a{display:inline-flex;align-items:center;gap:8px}
 .panel-acciones{display:grid;gap:12px;margin-top:24px}

@@ -3,7 +3,7 @@ import "./style.css"
 import type {Metadata} from "next"
 import type {ReactNode} from "react"
 import {origen} from "../shared/seo"
-import {enlaceTelefono} from "../shared/empresa"
+import {enlaceTelefono,oficina} from "../shared/empresa"
 import {servicios} from "../shared/servicios"
 
 const ga=process.env.GA4_ID?.trim()
@@ -26,7 +26,9 @@ const schema=origen && {"@context":"https://schema.org","@graph":[
   {"@type":"Organization","@id":origen+"/#empresa",name:"D’Cortmez",legalName:"Inversiones D’Cortmez S. de R. L.",
     url:origen+"/",logo:origen+"/logo.jpeg",foundingDate:"2019-04-24",telephone:enlaceTelefono.slice(4),
     contactPoint:{"@type":"ContactPoint",telephone:enlaceTelefono.slice(4),contactType:"sales",availableLanguage:"es"},
-    address:{"@type":"PostalAddress",addressLocality:"Tegucigalpa",addressCountry:"HN"}},
+    address:{"@type":"PostalAddress",streetAddress:oficina.via,addressLocality:"Tegucigalpa",addressCountry:"HN"},
+    location:{"@type":"Place",name:"Oficina de D’Cortmez",hasMap:oficina.mapa,
+      geo:{"@type":"GeoCoordinates",latitude:oficina.latitud,longitude:oficina.longitud}}},
   {"@type":"WebSite",name:"D’Cortmez",url:origen+"/",inLanguage:"es-HN",publisher:{"@id":origen+"/#empresa"}},
   ...servicios.map(s=>({"@type":"Service",name:s.titulo,description:s.descripcion,serviceType:"Transporte de pasajeros",
     areaServed:{"@type":"Country",name:"Honduras"},provider:{"@id":origen+"/#empresa"}}))

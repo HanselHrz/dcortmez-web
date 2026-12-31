@@ -2,6 +2,19 @@
 export const telefono="+504 9597-2405"
 export const enlaceTelefono="tel:"+telefono.replace(/[ -]/g,"")
 
+// Punto indicado por la empresa en Google Maps.
+const punto={latitud:14.0342333,longitud:-87.1436532}
+const coordenadas=punto.latitud+","+punto.longitud
+export const oficina={
+  ...punto,
+  via:"Carretera Tegucigalpa–Danlí (CA-6)",
+  referencia:"Junto a la Gasolinera American",
+  codigo:"2VM4+PGG",
+  mapa:"https://maps.app.goo.gl/A7LCNCHbvjHcnBJK7",
+  ruta:"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(coordenadas),
+  waze:"https://waze.com/ul?navigate=yes&ll="+encodeURIComponent(coordenadas)
+}
+
 export const bancos=["BAC","Banco Atlántida"] as const
 
 export type Foto={src:string,alt:string,width:number,height:number}

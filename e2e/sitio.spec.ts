@@ -178,6 +178,20 @@ test("contacto, metadatos y contenido sin confirmar",async({page})=>{
   niveles.forEach((n,i)=>expect(n-(niveles[i-1]??0)).toBeLessThanOrEqual(1))
 })
 
+test("la oficina muestra el punto y las rutas",async({page})=>{
+  await abrir(page)
+  const mapa=page.locator("#oficina .mapa"),punto="14.0342333%2C-87.1436532"
+  await expect(mapa.getByRole("img",{name:/Mapa de la oficina/})).toBeVisible()
+  await expect(page.locator("#oficina").getByRole("link",{name:"Cómo llegar"})).toHaveAttribute("href",new RegExp("google.*destination="+punto))
+  await expect(page.locator("#oficina").getByRole("link",{name:"Abrir en Waze"})).toHaveAttribute("href",new RegExp("waze.*ll="+punto))
+  await expect(mapa.getByRole("link",{name:"© OpenStreetMap"})).toBeVisible()
+  const cortados=await mapa.evaluate(m=>{
+    const c=m.getBoundingClientRect()
+    return [...m.querySelectorAll("span")].filter(e=>{const r=e.getBoundingClientRect();return r.left<c.left||r.right>c.right||r.top<c.top||r.bottom>c.bottom}).map(e=>e.textContent)
+  })
+  expect(cortados).toEqual([])
+})
+
 test("accesibilidad automática WCAG A y AA",async({page})=>{
   await abrir(page)
   await accesible(page)

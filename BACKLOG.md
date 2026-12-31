@@ -8,7 +8,7 @@
 | DC-05 Galería | Fotos reales en uso, faltan taller, interior y transporte ejecutivo | Fotos autorizadas con texto alternativo |
 | DC-06 Cotización | En curso | Solicitud válida recibida por correo |
 | DC-07 Reserva | En curso | Acuse sin prometer disponibilidad |
-| DC-08 Contacto | Teléfono publicado en el sitio, faltan dirección y horario | Dirección, horario y mapa verificados |
+| DC-08 Contacto | Teléfono y ubicación en el sitio, falta el horario | Dirección, horario y mapa verificados |
 | DC-09 Preguntas | Seis respuestas propuestas, falta aprobación | Respuestas aprobadas por la empresa |
 | DC-10 WhatsApp | Desactivado hasta confirmar el 9597-2405 | Número verificado y mensaje editable |
 | DC-11 Facebook | Integrado, falta URL | Enlace a página oficial |

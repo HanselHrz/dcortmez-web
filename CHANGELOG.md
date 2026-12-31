@@ -1,5 +1,6 @@
 # Cambios
 ## 2026-12-30
+- Oficina en Contacto con mapa propio, rutas en Google Maps y Waze y ubicación en los datos estructurados.
 - Fotos originales de la empresa en portada, flota, reserva, seguridad, limpieza, respaldo e imagen para redes. Placas, nombre y carné difuminados.
 - Portada con la nueva propuesta comercial, franja de beneficios y cabecera fija.
 - Siete servicios agrupados para organizaciones y particulares, con preselección en el formulario.
