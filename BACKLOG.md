@@ -5,7 +5,7 @@
 | DC-02 Empresa | Textos del cliente incorporados, falta aprobación | Historia y datos aprobados |
 | DC-03 Servicios | Implementado | Cada servicio permite solicitar precio |
 | DC-04 Destinos | Cobertura nacional e internacional, rutas pendientes | Solo se muestran rutas verificadas |
-| DC-05 Galería | Ilustraciones disponibles, fotos pendientes | Fotos autorizadas con texto alternativo |
+| DC-05 Galería | Fotos reales en uso, faltan taller, interior y transporte ejecutivo | Fotos autorizadas con texto alternativo |
 | DC-06 Cotización | En curso | Solicitud válida recibida por correo |
 | DC-07 Reserva | En curso | Acuse sin prometer disponibilidad |
 | DC-08 Contacto | Teléfono publicado en el sitio, faltan dirección y horario | Dirección, horario y mapa verificados |

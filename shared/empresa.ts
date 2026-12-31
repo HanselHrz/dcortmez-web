@@ -5,8 +5,12 @@ export const enlaceTelefono="tel:"+telefono.replace(/[ -]/g,"")
 export const bancos=["BAC","Banco Atlántida"] as const
 
 export type Foto={src:string,alt:string,width:number,height:number}
-// Fotografía real del mantenimiento. Al definirla sustituye la ilustración de la sección.
-export const fotoMantenimiento:Foto|undefined=undefined
+// Fotografías de la empresa. No hay todavía imágenes del taller ni del personal mecánico.
+export const fotos={
+  unidades:{src:"/buses.webp",alt:"Dos buses blancos y un bus amarillo de D’Cortmez estacionados",width:1280,height:720},
+  fila:{src:"/flota-fila.webp",alt:"Fila de microbuses blancos de D’Cortmez con sus conductores al volante",width:1010,height:673},
+  limpieza:{src:"/limpieza.webp",alt:"Integrante del equipo con mascarilla limpia los asientos de un microbús",width:640,height:427}
+} satisfies Record<string,Foto>
 
 export type Respaldo={
   sigla:string

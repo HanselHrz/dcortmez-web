@@ -24,8 +24,11 @@ export type Unidad={
   servicios?:Servicio[]
 }
 export const flota:Unidad[]=[
-  {tipo:"Microbús",descripcion:"Una opción práctica para grupos pequeños."},
-  {tipo:"Bus mediano",descripcion:"Un punto intermedio para equipos de trabajo y grupos."},
-  {tipo:"Bus grande",descripcion:"Para que un grupo numeroso viaje junto."},
+  {tipo:"Microbús",descripcion:"Una opción práctica para grupos pequeños.",
+    foto:{src:"/microbus.webp",alt:"Microbuses blancos de D’Cortmez en fila",width:365,height:292}},
+  {tipo:"Bus mediano",descripcion:"Un punto intermedio para equipos de trabajo y grupos.",
+    foto:{src:"/bus-mediano.webp",alt:"Dos buses blancos de D’Cortmez",width:745,height:596}},
+  {tipo:"Bus grande",descripcion:"Para que un grupo numeroso viaje junto.",
+    foto:{src:"/bus-grande.webp",alt:"Bus amarillo de D’Cortmez",width:535,height:428}},
   {tipo:"Transporte ejecutivo",descripcion:"Para traslados corporativos y visitas de trabajo."}
 ]

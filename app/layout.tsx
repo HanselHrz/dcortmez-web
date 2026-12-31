@@ -18,8 +18,8 @@ export const metadata:Metadata={
     alternates:{canonical:origen+"/"},
     verification:verificacion?{google:verificacion}:undefined,
     openGraph:{type:"website",locale:"es_HN",siteName:"D’Cortmez",title,description,url:origen+"/",
-      images:[{url:origen+"/logo.jpeg",alt:"D’Cortmez · Inversiones y Transporte"}]},
-    twitter:{card:"summary",title,description,images:[origen+"/logo.jpeg"]}
+      images:[{url:origen+"/og.jpg",width:1200,height:630,alt:"Buses de D’Cortmez"}]},
+    twitter:{card:"summary_large_image",title,description,images:[origen+"/og.jpg"]}
   }:{})
 }
 const schema=origen && {"@context":"https://schema.org","@graph":[

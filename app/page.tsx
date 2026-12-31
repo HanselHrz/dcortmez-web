@@ -50,7 +50,7 @@ export default function Home(){
             <Accion reserva className="linea"><CalendarDays size={18}/>Solicitar reserva</Accion>
           </div>
         </div>
-        <figure><img src="/flota.webp" srcSet="/flota-movil.webp 900w, /flota.webp 1672w" sizes="(max-width: 1100px) 100vw, 57vw" width="1672" height="941" fetchPriority="high" alt="Ilustración de un autobús, un microbús y una van en una carretera de montaña"/><figcaption>Imagen ilustrativa</figcaption></figure>
+        <figure><img src="/portada.webp" srcSet="/portada-movil.webp 800w, /portada.webp 1280w" sizes="(max-width: 1100px) 100vw, 57vw" width="1280" height="853" fetchPriority="high" alt="Personal uniformado de D’Cortmez junto a una fila de microbuses blancos"/></figure>
       </section>
       <ul className="wrap beneficios" aria-label="Beneficios">
         {beneficios.map(([Icono,texto])=><li key={texto}><Icono size={24}/>{texto}</li>)}

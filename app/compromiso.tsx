@@ -1,9 +1,10 @@
 import {ArrowUpRight,Headset,IdCard,LifeBuoy,Phone,RefreshCw,Route,ShieldCheck,Sparkles,UsersRound,Wrench,Zap,ClipboardCheck,MapPinned} from "lucide-react"
-import {enlaceTelefono,fotoMantenimiento,type Foto} from "../shared/empresa"
+import {enlaceTelefono,fotos,type Foto} from "../shared/empresa"
 import Accion from "./accion"
-import Silueta from "./silueta"
 
-const foto=fotoMantenimiento as Foto|undefined
+function Imagen({foto}:{foto:Foto}){
+  return <img src={foto.src} alt={foto.alt} width={foto.width} height={foto.height} loading="lazy"/>
+}
 const cuidados=[
   [Wrench,"Mantenimiento de las unidades"],
   [ClipboardCheck,"Revisión mecánica"],
@@ -14,15 +15,7 @@ const cuidados=[
 export function Calidad(){
   return <section id="seguridad">
     <div className="wrap calidad">
-      <figure className="taller">
-        {foto?<img src={foto.src} alt={foto.alt} width={foto.width} height={foto.height} loading="lazy"/>:<>
-          <div className="foso" aria-hidden="true">
-            <span><Wrench size={24}/></span><span><ShieldCheck size={24}/></span><span><Sparkles size={24}/></span>
-            <Silueta tipo="Bus grande"/>
-          </div>
-          <figcaption>Ilustración</figcaption>
-        </>}
-      </figure>
+      <div className="taller"><Imagen foto={fotos.unidades}/></div>
       <div>
         <small>Mantenimiento y seguridad</small>
         <h2>Tu seguridad comienza antes de cada viaje</h2>
@@ -32,8 +25,8 @@ export function Calidad(){
         </ul>
       </div>
       <div className="limpieza">
-        <Sparkles size={30}/>
-        <div><h3>Un viaje cómodo comienza con una unidad limpia</h3>
+        <Imagen foto={fotos.limpieza}/>
+        <div><Sparkles size={28}/><h3>Un viaje cómodo comienza con una unidad limpia</h3>
           <p>Estamos comprometidos con la limpieza y el cuidado de nuestras unidades para brindar a nuestros pasajeros una experiencia agradable y confortable durante cada recorrido.</p></div>
       </div>
     </div>
@@ -56,10 +49,7 @@ export function Respaldo(){
         <p>Contamos con unidades de respaldo y un equipo logístico preparado para atender imprevistos y dar continuidad a tus traslados.</p>
         <Accion servicio="Corporativo" className="cta">Cotizar para mi empresa <ArrowUpRight size={18}/></Accion>
       </div>
-      <div className="relevo" aria-hidden="true">
-        <div><Silueta tipo="Bus grande"/><b>Unidad en ruta</b></div>
-        <div><Silueta tipo="Bus grande"/><b>Unidad de respaldo</b></div>
-      </div>
+      <div className="relevo"><Imagen foto={fotos.fila}/></div>
       <ul className="grid gap-3 grid-cols-2 lg:grid-cols-4">
         {garantias.map(([Icono,titulo])=><li key={titulo}><Icono size={22}/>{titulo}</li>)}
       </ul>
